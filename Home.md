@@ -29,3 +29,4 @@ En este repositorio nos centraremos en el desarrollo del módulo Agents.
 * Antonio Payá González (UO251065)
 * Pablo Fernández Pérez (UO245015)
 * Gonzalo Collada Vázquez (UO252066)
+* Carlos Concheso Cubillas (UO237674)
