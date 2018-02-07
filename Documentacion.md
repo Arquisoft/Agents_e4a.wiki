@@ -554,7 +554,7 @@ Ver el contexto [aquí](#Contexto)
 
 > CAMBIAR IMÁGEN
 
-![Diagrama](Agents_e4a.wiki/images/ImagenDiagrama)
+![Diagrama](Agents_e4a.wiki/images/ImagenDiagrama.jpg)
 
 >Figura 5. Vista Agents
 
