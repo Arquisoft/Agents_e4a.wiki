@@ -459,8 +459,7 @@ La vista de Citizen Reader muestra el primer nivel de descripción de los compon
 ### Presentacion principal
 
 > CAMBIAR IMÁGEN
-
-![Diagrama](https://unioviedo-my.sharepoint.com/:i:/g/personal/uo251765_uniovi_es/EZVUOuFoE75OmZRMn2sRqaQB1Er4iGLizx-Kra3DPmLndQ?e=wJa577)
+![IMAGEN] (Url)
 
 >Figura 4. Vista Loader
 
@@ -555,7 +554,7 @@ Ver el contexto [aquí](#Contexto)
 
 > CAMBIAR IMÁGEN
 
-[Context view]:  <a href="http://example.com/">http://example.com/</a>
+![Diagrama](Agents_e4a.wiki/images/ImagenDiagrama)
 
 >Figura 5. Vista Agents
 
