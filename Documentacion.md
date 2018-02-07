@@ -313,7 +313,7 @@ Para describir la solución se utilizarán diagramas contextuales y texto.
 La aplicación está partida en dos procesos:
 
 * [Loader](#Loader): Este módulo se encarga de cargar los datos de los agentes que podrán enviar incidencias al sistema.
-* [Agent](#Agents): Este módulo consiste en un servicio Web REST que permitirá consultar y obtener información de los agentes que participan en el sistema.
+* [Agents](#Agents): Este módulo consiste en un servicio Web REST que permitirá consultar y obtener información de los agentes que participan en el sistema.
 
 Ambos se integran usando el arquitectónico de datos compartidos.
 En el diagrama de contexto de la Figura 1, se muestran las principales interfaces de cada sistema. El subsistema DataBase es común a ambos grupos, por tanto, hay que acordar la tecnología, el modelo de base de datos y el modo de acceso.
@@ -570,9 +570,9 @@ Ver el contexto [aquí](#Contexto)
 <a name="RelacionesAgents"></a>
 #### Relaciones
 
-El Sistema de Incidencias invoca Agents utilizando una llamada a un servicio web que es procesada por GetAgentInfo (enviado email/contraseña) y éste accede a los datos encapsulados en DBManagement mediante la interface GetAgent. Si la combinación email/contraseña es correcta se devuelve la información del usuario en formato JSON. 
+El Sistema de Incidencias invoca Agents utilizando una llamada a un servicio web que es procesada por GetAgentInfo (enviado usuario/contraseña/tipo) y éste accede a los datos encapsulados en DBManagement mediante la interface GetAgent. Si la combinación usuario/contraseña/tipo es correcta se devuelve la información del usuario en formato JSON. 
 
-Opcionalmente el usuario (Agent) accede a Agents de forma manual al servicio web ChangeInfo enviado usuario/password/newPasswod y éste llama a la interface UpdateInfo para modificar la clave a través del componente DBManagement.
+El usuario (Agent) accede a Agents de forma manual al servicio web ChangeInfo enviado usuario/password/newPasswod y éste llama a la interface UpdateInfo para modificar la clave a través del componente DBManagement.
 
 Además se podrán crear tantas interfaces como elementos a modificar o usar la anterior con algún tipo de código para definir los datos a modificar.
 
@@ -581,11 +581,11 @@ Además se podrán crear tantas interfaces como elementos a modificar o usar la 
 ##### Agents
 | Interface | Tipo | Tecnología | Propiedades |
 |--|--|--|--|
-| GetAgentInfo  | Interface | Servicio Web | Permite el acceso a los datos de un agente mediante la combinación email/contraseña. |
+| GetAgentInfo  | Interface | Servicio Web | Permite el acceso a los datos de un agente mediante la combinación usuario/contraseña/tipo. |
 | GetPIP | GetPIP Port |  | Hace la validación del usuario antes de pedir los datos. |
-| ChangeInfo | Interface | Servicio Web | Permite el cambio de clave u otra información a un agente mediante una combinación de datos: email/contraseña/nuevaContraseña. |
+| ChangeInfo | Interface | Servicio Web | Permite el cambio de clave u otra información a un agente mediante una combinación de datos: email/contraseña/nuevaContraseña, email/contraseña/nuevoEmail ... |
 | ChangeIP | Port |  | Hace la validación del usuario antes de solicitar el cambio de clave. |
-| UpdateInfo | Interface (Requerida) | Invocación a Métodos | Solicita el cambio de clave para el usuario. |
+| UpdateInfo | Interface (Requerida) | Invocación a Métodos | Solicita el cambio de clave u otros campos para el usuario. |
 | UInfoR | Port |  |  |
 | GetAgent | Interface (Requerida) | Invocación a Métodos | Solicita la información para el usuario. |
 | GetPR | Port |  |  |
@@ -611,15 +611,16 @@ Implementa un servicio web REST para gestionar las peticiones de información so
 Donde <URIServicioWeb> representa la URI en la que está desplegado el servicio Web. La petición POST contiene datos JSON con la siguiente estructura:
  
 
-    {"login": email, "password": password}
+    {"login": usuario, "password": password, "kind": tipo de agente}
 
 En caso de que la combinación (email, password) aparezca en la base de datos, la respuesta será 200 OK con el cuerpo JSON de la forma: 
 
-    { "firstName": Nombre, 
-      "lastName": Apellidos, 
-      "edad": Edad (se calculará a partir de la fecha de nacimiento)
-      "ID": Número documento identificativo, 
-      "email": email 
+    { "name": Nombre,
+     "location": Coordenadas (opcional),
+     "email": Email
+     "id": identificador,
+     "kind": tipo de usuario,
+     "kindCode": código numérico del tipo de usuario,
     }
 
 En caso de que la combinación (usuario, contraseña y tipo) no aparezca, la respuesta será “404 Not found”.
