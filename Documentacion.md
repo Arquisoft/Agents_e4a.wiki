@@ -311,7 +311,7 @@ Para describir la solución se utilizarán diagramas contextuales y texto.
 La aplicación está partida en dos procesos:
 
 * [Loader](#Loader): Este módulo se encarga de cargar los datos de los agentes que podrán enviar incidencias al sistema.
-* [Participants](#Participants): Este módulo consiste en un servicio Web REST que permitirá consultar y obtener información de los agentes que participan en el sistema.
+* [Agent](#Agents): Este módulo consiste en un servicio Web REST que permitirá consultar y obtener información de los agentes que participan en el sistema.
 
 Ambos se integran usando el arquitectónico de datos compartidos.
 En el diagrama de contexto de la Figura 1, se muestran las principales interfaces de cada sistema. El subsistema DataBase es común a ambos grupos, por tanto, hay que acordar la tecnología, el modelo de base de datos y el modo de acceso.
@@ -397,7 +397,7 @@ La vista de sistema describe los dos subsistemas en interacción, así como sus 
 | Elemento | Propiedades |
 | --- | --- |
 | Loader | Se encarga de la introducción de las listas de agentes en el sistema. Lee un fichero con los datos de los agentes. Crea las claves. Añade los emails para los agentes dados de alta. |
-| Agents | Es el módulo usado por los participantes para comprobar que han sido dados de alta y opcionalmente para hacer el cambio de clave u otros datos. |
+| Agents | Es el módulo usado por los agentes para comprobar que han sido dados de alta y opcionalmente para hacer el cambio de clave u otros datos. |
 | DataBase | Este módulo encapsula los accesos a la base de datos. |
 
 ####	Relaciones
@@ -439,7 +439,7 @@ Además, puede hacer las siguientes opciones:
 *	Opcionalmente si el fichero viniera con errores, se detectarían y se enviarían los datos a un fichero de LOG para su posterior tratamiento.
 *	Opcionalmente el parser de los datos de entrada debería ser configurable para permitir datos en diferentes formatos (Excel, TXT, etc.)
 
-##### Participants
+##### Agents
 
 Permite a los usuarios poder acceder al sistema para comprobar que han sido dados de alta, usando la información recibida en el email. Los usuarios podrían no acceder directamente mediante un navegador Web, sino a través de un sistema externo que invoca el módulo como un servicio Web.
 
