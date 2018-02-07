@@ -555,7 +555,7 @@ Ver el contexto [aquí](#Contexto)
 
 > CAMBIAR IMÁGEN
 
-![Context view](urlImagen)
+![Context view](Agents.vpp://diagram/sUJeToaGAqACJBAM)
 
 >Figura 5. Vista Agents
 
