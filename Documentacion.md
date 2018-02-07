@@ -1,4 +1,4 @@
-# Documentación de GestUsers: Sistema de Gestión de Usuarios.
+Documentación de GestUsers: Sistema de Gestión de Usuarios.
 
 ## Índice
 
@@ -460,7 +460,7 @@ La vista de Citizen Reader muestra el primer nivel de descripción de los compon
 
 > CAMBIAR IMÁGEN
 
-![Context view](urlImagen)
+![Diagrama](https://unioviedo-my.sharepoint.com/:i:/g/personal/uo251765_uniovi_es/EZVUOuFoE75OmZRMn2sRqaQB1Er4iGLizx-Kra3DPmLndQ?e=wJa577)
 
 >Figura 4. Vista Loader
 
