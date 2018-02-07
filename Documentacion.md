@@ -555,7 +555,7 @@ Ver el contexto [aquí](#Contexto)
 
 > CAMBIAR IMÁGEN
 
-![Context view]("Agents.vpp://diagram/sUJeToaGAqACJBAM")
+[Context view]:  https://unioviedo-my.sharepoint.com/:i:/g/personal/uo251765_uniovi_es/EZVUOuFoE75OmZRMn2sRqaQB1Er4iGLizx-Kra3DPmLndQ?e=wJa577 "Imagen pocha"
 
 >Figura 5. Vista Agents
 
