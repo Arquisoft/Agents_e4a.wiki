@@ -30,3 +30,4 @@ En este repositorio nos centraremos en el desarrollo del módulo Agents.
 * Pablo Fernández Pérez (UO245015)
 * Gonzalo Collada Vázquez (UO252066)
 * Carlos Concheso Cubillas (UO237674)
+* Pelayo García Menéndez (UO251765)
