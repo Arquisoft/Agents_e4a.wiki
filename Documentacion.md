@@ -124,7 +124,7 @@ Por ultimo se plantearán posibles ampliaciones para este módulo:
 
 * Se puede crear un sencillo interfaz de acceso en HTML para que los usuarios puedan entrar en el sistema, consultar su información o incluso modificar algunos datos.
 * Mediante negociación de contenido, se podrán devolver otros formatos como XML
-* Se puede extender la funcionalidad para que el servicio web permita cambiar otros campos distintos del agente, además de la contraseña de este.
+* Se puede extender la funcionalidad para que el servicio web permita cambiar otros campos distintos del agente, además de la contraseña del mismo.
 * Se puede extender el sistema para contemplar aspectos de seguridad. 
 
 <a name="Metodologia"></a>
