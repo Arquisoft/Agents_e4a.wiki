@@ -552,7 +552,6 @@ Ver el contexto [aquí](#Contexto)
 <a name="PresentacionAgents"></a>
 ### Presentación principal
 
-> CAMBIAR IMÁGEN
 
 ![Diagrama](./images/ImagenDiagrama.jpg)
 
