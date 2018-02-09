@@ -1,4 +1,4 @@
-Documentación de GestUsers: Sistema de Gestión de Usuarios.
+# Documentación de GestUsers: Sistema de Gestión de Usuarios.
 
 ## Índice
 
@@ -57,7 +57,7 @@ En los próximos entregables, los estudiantes crearán la arquitectura e impleme
 La gestión de usuarios se hará siguiendo un esquema de dos partes:
  
 * **Loader**: Este módulo se encarga de cargar los datos de los agentes que podrán enviar incidencias al sistema.
-* **Agent**: consiste en un servicio Web REST que permitirá consultar y obtener información de los agentes que participan en el sistema.
+* **Agents**: consiste en un servicio Web REST que permitirá consultar y obtener información de los agentes que participan en el sistema.
 
 <a name="Loader"></a>
 ### Loader 
@@ -99,25 +99,29 @@ Por ultimo se plantearán posibles ampliaciones para este módulo:
 * Se puede extender el sistema para contemplar aspectos de seguridad.
 
 <a name="Agent"></a>
-### Agent 
-
+### Agents
  Este módulo consiste en un servicio Web REST que permitirá consultar y
 obtener información de los agentes que participan en el sistema. El servicio Web está pensado para ser
 utilizado por agentes que puedan conectarse al sistema, por lo que la entrada serán ficheros en formato
-JSON y las respuestas también serán en formato JSON. 
+JSON y las respuestas también serán en formato JSON.
 
 Al igual que el año pasado, este sistema podrá disponer de un subsistema de acceso a través de Web para actualizar la clave de cada usuario. Opcionalmente, podrán actualizarse otros campos de los usuarios.
 El formato de las invocaciones al sistema es el siguiente (obsérvese que se han modificado 2 campos respecto al año pasado):
-{"login": usuario, "password": password, "kind": tipo de agente}
+
+       { "login": Usuario,
+         "password": password,
+         "kind": tipo de agente,}
+
 En caso de que la combinación login/password/kind aparezca en la base de datos, se devolverá la siguiente
 información:
+
        { "name": Nombre,
          "location": Coordenadas (opcional),
-         "email": Email
+         "email": Email,
          "id": identificador,
          "kind": tipo de usuario,
-         "kindCode": código numérico del tipo de usuario,
-}
+         "kindCode": código numérico del tipo de usuario,}
+
 El campo "kindCode" se obtiene a partir de un fichero maestro en formato CSV que se ha descrito en la sección anterior.
 
 Por ultimo se plantearán posibles ampliaciones para este módulo:
@@ -190,10 +194,10 @@ Entre sus objetivos están:
 *	Ser capaz de actualizar la clave de cada usuario.
 *	Ser capaz de actualizar otros campos de los usuarios.(Opcional)
 
-<a name="Politicos"></a>
-### Responsables políticos del portal
+<a name="Servicios"></a>
+### Servicios de atención ciudadana
 
-Está formado por el equipo que se encarga de explotar los resultados de la participación ciudadana en el portal. Entre sus objetivos están:
+Está formado por los diferentes organismos públicos que podrán usar el sistema para subsanar las incidencias presentadas por los distintos agentes.  
 *	Disponer de información sobre lo que ocurre en el portal tan pronto como sea posible.
 *	Utilizar tecnologías fáciles de usar e interoperables con otros sistemas.
 
@@ -214,7 +218,7 @@ Para el sistema se han identificado los siguientes atributos de calidad:
 * Disponibilidad
   * Disponibilidad del sistema para consultar datos 24x7.
 * Modificabilidad
-  * Facilidad de cambio de diversas partes de la aplicación: Cambiar el parser de entrada de listas de ciudadanos para ficheros con nuevos campos o incluso otro tipo de ficheros.
+  * Facilidad de cambio de diversas partes de la aplicación: Cambiar el parser de entrada de listas de agentes para ficheros con nuevos campos o incluso otro tipo de ficheros.
   * Facilidad de cambio de diversas partes de la aplicación: Añadir nueva información al fichero de log
   * Facilidad para modificar partes de la aplicación: otros formatos de salida para las cartas personales
   * Facilidad de cambio de diversas partes de la aplicación: Permitir el cambio de contraseña, permitir el cambio de email, nombre y localización.
@@ -230,7 +234,7 @@ Para el sistema se han identificado los siguientes atributos de calidad:
 * Usabilidad
   * El sistema de carga de datos debe poder ser usado por usuarios administradores de sistema familiarizados con herramientas tipo Unix.
 * Interoperabilidad
-  * El presente sistema será usado por el Sistema de Participación Ciudadana, el cual delegará en el sistema actual la gestión de usuarios. El subsistema Agents deberá ser utilizado por un proceso automático para consultar el estado de los usuarios que quieran participar.
+  * El presente sistema será usado por el Sistema de Gestión de Usuarios, el cual delegará en el sistema actual la gestión de agentes. El subsistema Loader deberá ser utilizado por un proceso automático para consultar el estado de los usuarios que quieran publicar incidencias.
 * Simplicidad
   * Los dos sub-sistemas deberán ser simples y fáciles de desarrollar
 * Desplegabilidad
@@ -318,9 +322,8 @@ La aplicación está partida en dos procesos:
 Ambos se integran usando el arquitectónico de datos compartidos.
 En el diagrama de contexto de la Figura 1, se muestran las principales interfaces de cada sistema. El subsistema DataBase es común a ambos grupos, por tanto, hay que acordar la tecnología, el modelo de base de datos y el modo de acceso.
 
->  CAMBIAR IMÁGEN
 
-![Contexto de negocio del sistema](https://unioviedo-my.sharepoint.com/:i:/g/personal/uo251065_uniovi_es/ESj1eKo7EHFEgMT9mSgqjIQBKTzOb1PiMOKB01JSLFP_bQ?e=9vye6M)
+![Contexto de negocio del sistema](./images/DiagramaUso1.jpg)
 
 > Figura 1. Contexto de negocio del sistema
 
@@ -331,9 +334,8 @@ A destacar:
 * Los datos intercambiados usan formato JSON.
 * Los procesos de Agent y de Loader son asíncronos.
 
->  CAMBIAR IMÁGEN
 
-![Diagrama BPMN](https://unioviedo-my.sharepoint.com/:i:/g/personal/uo251065_uniovi_es/EYvvZ83PGvNEjN03vWAArUgBeOSmJsAiglynkm77brPqdQ?e=103gZk)
+![DiagramaBPMN](./images/DiagramaFigura2.jpg)
 
 > Figura 2. Diagrama BPMN
 
@@ -384,11 +386,9 @@ La vista de sistema describe los dos subsistemas en interacción, así como sus 
 <a name="PresentacionPrincipal"></a>
 #### Presentación Principal
 
-> CAMBIAR IMÁGEN
 
-![Context view](urlImagen)
+En este caso como los dos subsistemas no interaccionan más que a través de la base de datos, se carece de una vista del sistema adecuada.
 
->Figura 3. Context view
 
 <a name="CatalogoElementos"></a>
 #### Catálogo de elementos
@@ -458,8 +458,7 @@ La vista de Citizen Reader muestra el primer nivel de descripción de los compon
 <a name="LoaderPresentacion"></a>
 ### Presentacion principal
 
-> CAMBIAR IMÁGEN
-![IMAGEN] (Url)
+![Vista principal de Loader](./images/LoaderPrincipal.jpg)
 
 >Figura 4. Vista Loader
 
@@ -553,7 +552,7 @@ Ver el contexto [aquí](#Contexto)
 ### Presentación principal
 
 
-![Diagrama](./images/ImagenDiagrama.jpg)
+![Vista Agents](./images/ImagenDiagrama.jpg)
 
 >Figura 5. Vista Agents
 
@@ -619,6 +618,10 @@ En caso de que la combinación (email, password) aparezca en la base de datos, l
      "id": identificador,
      "kind": tipo de usuario,
      "kindCode": código numérico del tipo de usuario,
+
+
+
+
     }
 
 En caso de que la combinación (usuario, contraseña y tipo) no aparezca, la respuesta será “404 Not found”.
@@ -648,4 +651,6 @@ Las decisiones que han llevado a este diseño son:
 | 9 | AT009 | El desarrollo de un servicio web REST basado en formatos JSON facilitará la creación de pruebas. El framework Spring Boot contiene varias herramientas para pruebas unitarias y de integración.  |
 | 12 | AT012 | El uso de un servicio web REST permitirá el acceso automático al sistema a través de software cliente.  |
 | 13 | AT013 | El API del servicio web es simple y contiene la funcionalidad mínima necesaria. La utilización del framework Spring Boot# Documentación de GestUsers: Sistema de Gestión de Usuarios.
+| 14 | AT014 | La utilización del framework Spring Boot facilita el despliegue. Hay varios ejemplos que muestran cómo desplegar aplicaciones basadas en Spring Boot en servidores de producción.  |
+
 
