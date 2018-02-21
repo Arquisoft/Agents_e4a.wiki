@@ -4,6 +4,11 @@
 - Compilar maven: (en la carpeta donde está el pom) mvn compile
 - Generar el jar: mvn package
 
-# Ejecutar
+# Ejecución
 
--mvn spring-boot:run
+Poner la siguiente línea en la ventana de comandos:
+- mvn spring-boot:run
+
+# Acceso
+
+- http://localhost:8080/user
