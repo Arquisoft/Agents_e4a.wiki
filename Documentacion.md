@@ -59,7 +59,7 @@ La arquitectura aquí descrita forma parte del primer y segundo entregable de la
 
 El sistema se ha descompuesto en cuatro partes: 
 * **[Loader](https://github.com/Arquisoft/Loader_e4a.git)**, Este módulo se encarga de cargar los datos de los agentes que podrán enviar incidencias al sistema.
-* **[Agents](https://github.com/Arquisoft/Loader_e4a.git)**, Este módulo consiste en un servicio Web REST que permitirá consultar y obtener información de los agentes que participan en el sistema. 
+* **[Agents](https://github.com/Arquisoft/Agents_e4a.git)**, Este módulo consiste en un servicio Web REST que permitirá consultar y obtener información de los agentes que participan en el sistema. 
 * **[InciManager](PONER ENLACE A GITHUB)**, Este módulo se encarga de tramitar las incidencias que serán enviadas por los agentes.
 * **[InciDashboard](PONER ENLACE A GITHUB)**, Este módulo sirve para visualizar y gestionar las incidencias que ocurren en el sistema
 
