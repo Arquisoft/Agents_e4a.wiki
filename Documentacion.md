@@ -64,6 +64,7 @@ El sistema se ha descompuesto en cuatro partes:
 * **[InciDashboard](PONER ENLACE A GITHUB)**, Este módulo sirve para visualizar y gestionar las incidencias que ocurren en el sistema
 
 Los estudiantes deberán implementar el software descrito en este documento en dos equipos de 3-5 personas durante 3 semanas. Un equipo desarrollará el módulo Loader y otro equipo desarrollará el módulo Agents.
+
 En las siguientes 3 semanas, los mismos equipos desarrollarán la documentación de los módulos InciManager e InciDashboard. El equipo que anteriormente implementó el módulo Loader se encargará de InciManager, mientras que los integrantes del módulo Agentes harán InciDashboard.
 
 <a name="Requisitos"></a>
