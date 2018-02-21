@@ -1,4 +1,4 @@
-# Documentación de GestUsers: Sistema de Gestión de Usuarios.
+# Documentación de ¿¿¿¿¿GestUsers????: Sistema de Análisis y Gestión de Incidencias.
 
 ## Índice
 
@@ -54,7 +54,7 @@
 <a name="IntroduccionObjetivos"></a>
 ## Introducción y Objetivos 
 
-El objetivo de este documento es definir la estructura de una arquitectura para el análisis y gestión de incidendias que pueda ser reutilizada. Aunque el sistema aquí descrito tiene funcionalidad propia, el objetivo es que pueda integrarse como parte de un sistema general de participación de diversos agentes.
+El objetivo de este documento es definir la estructura de una arquitectura para el análisis y gestión de incidencias que pueda ser utilizada. 
 La arquitectura aquí descrita forma parte del primer y segundo entregable de la asignatura *[Arquitectura del Software](http://sies.uniovi.es/ofe-pod-jsf/web/asignatura/infoAsignatura.faces)*, impartida en el grado de *Ingeniería Informática del Software*, *[Escuela de Ingeniería Informática](https://ingenieriainformatica.uniovi.es/)*, *[Universidad de Oviedo](http://www.uniovi.es/)* por los autores de este documento. 
 
 El sistema se ha descompuesto en cuatro partes: 
@@ -69,7 +69,7 @@ En las siguientes 3 semanas, los mismos equipos desarrollarán la documentación
 
 <a name="Requisitos"></a>
 ## Requisitos 
-La gestión de usuarios se hará siguiendo un esquema de cuatro partes:
+La gestión de incidencias se hará siguiendo un esquema de cuatro partes:
  
 * **Loader**: Este módulo se encarga de cargar los datos de los agentes que podrán enviar incidencias al sistema.
 * **Agents**: Este módulo consiste en un servicio Web REST que permitirá consultar y obtener información de los agentes que participan en el sistema.
@@ -108,7 +108,7 @@ Este módulo analizará los datos de los agentes, creando un informe de errores,
 
 Además, se creará una lista de cartas personalizadas para informar del usuario y clave introducido en el sistema y que se enviarán a los correos electrónicos que se han indicado. A diferencia del año pasado, el usuario del sistema será el campo identificador (el año pasado era el correo electrónico).
 
-Por ultimo se plantearán posibles ampliaciones para este módulo:
+Por último, se plantearán posibles ampliaciones para este módulo:
 
 * El sistema podría extenderse para emitir cartas en formatos como Word o PDF comunicándole a la persona su nombre de usuario y su clave de acceso.
 * Si el fichero viniera con errores, se detectarían y se enviarían los datos a un fichero de LOG para su posterior tratamiento.
