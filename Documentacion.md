@@ -42,14 +42,12 @@
 		2.  [Catálogo de elementos](#AgentsCatalogo)
 		3.  [Diagrama contextual](#AgentsDiagrama)
 		4.  [Justificación de las decisiones](#AgentsJustification)
-
-
-        4.  [InciManager](#VistasInciManager)
+	4.  [InciManager](#VistasInciManager)
 		1.  [Presentación principal](#InciManagerPresentacion)
 		2.  [Catálogo de elementos](#InciManagerCatalogo)
 		3.  [Diagrama contextual](#InciManagerDiagrama)
 		4.  [Justificación de las decisiones](#InciManagerJustification)
-        5.  [InciDashboard](#VistasInciDashboard)
+	5.  [InciManager](#VistasInciDashboard)
 		1.  [Presentación principal](#InciDashboardPresentacion)
 		2.  [Catálogo de elementos](#InciDashboardCatalogo)
 		3.  [Diagrama contextual](#InciDashboardDiagrama)
@@ -717,9 +715,3 @@ Las decisiones que han llevado a este diseño son:
 | 13 | AT013 | El API del servicio web es simple y contiene la funcionalidad mínima necesaria. La utilización del framework Spring Boot# Documentación de GestUsers: Sistema de Gestión de Usuarios.
 | 14 | AT014 | La utilización del framework Spring Boot facilita el despliegue. Hay varios ejemplos que muestran cómo desplegar aplicaciones basadas en Spring Boot en servidores de producción.  |
 
-
-<a name="VistasInciManager"></a>
-## InciManager
-
-<a name="VistasInciDashboard"></a>
-## InciDashboard
