@@ -6,6 +6,8 @@
 2.  [Requisitos](#Requisitos)
     1.  [Loader](#Loader)
     2.  [Agent](#Agent)
+    3.  [InciManager](#InciManager)
+    4.  [InciDashboard](#InciDashboard)
 3.  [Metodología usada](#Metodologia)
 4.  [Identificación de Stakeholders](#Stakeholders)
     1.  [Alumnos que realizan la práctica](#Alumnos)
@@ -30,11 +32,21 @@
 		2.  [Catálogo de elementos](#LoaderCatalogo)
 		3.  [Diagrama contextual](#LoaderDiagrama)
 		4.  [Justificación de las decisiones](#LoaderJustificacion)
-	3.  [Agents](#VistaAgents)
-		1.  [Presentación principal](#PresentacionAgents)
-		2.  [Catálogo de elementos](#CatalogoAgents)
-		3.  [Diagrama contextual](#DiagramaAgents)
-		4.  [Justificación de las decisiones](#JustificacionAgents)
+	3.  [Agents](#VistasAgents)
+		1.  [Presentación principal](#AgentsPresentacion)
+		2.  [Catálogo de elementos](#AgentsCatalogo)
+		3.  [Diagrama contextual](#AgentsDiagrama)
+		4.  [Justificación de las decisiones](#AgentsJustification)
+        4.  [InciManager](#VistasInciManager)
+		1.  [Presentación principal](#InciManagerPresentacion)
+		2.  [Catálogo de elementos](#InciManagerCatalogo)
+		3.  [Diagrama contextual](#InciManagerDiagrama)
+		4.  [Justificación de las decisiones](#InciManagerJustification)
+        5.  [InciDashboard](#VistasInciDashboard)
+		1.  [Presentación principal](#InciDashboardPresentacion)
+		2.  [Catálogo de elementos](#InciDashboardCatalogo)
+		3.  [Diagrama contextual](#InciDashboardDiagrama)
+		4.  [Justificación de las decisiones](#InciDashboardJustification)
 10.  Bibliografía
 
 ----------
@@ -42,15 +54,17 @@
 <a name="IntroduccionObjetivos"></a>
 ## Introducción y Objetivos 
 
-El objetivo de este documento es definir la estructura de una arquitectura para gestión de incidendias que pueda ser reutilizada. Aunque el sistema aquí descrito tiene funcionalidad propia, el objetivo es que pueda integrarse como parte de un sistema general de participación de diversos agentes.
-La arquitectura aquí descrita forma parte del primer entregable de la asignatura *[Arquitectura del Software](http://sies.uniovi.es/ofe-pod-jsf/web/asignatura/infoAsignatura.faces)*, impartida en el grado de *Ingeniería Informática del Software*, *[Escuela de Ingeniería Informática](https://ingenieriainformatica.uniovi.es/)*, *[Universidad de Oviedo](http://www.uniovi.es/)* por los autores de este documento. 
+El objetivo de este documento es definir la estructura de una arquitectura para el análisis y gestión de incidendias que pueda ser reutilizada. Aunque el sistema aquí descrito tiene funcionalidad propia, el objetivo es que pueda integrarse como parte de un sistema general de participación de diversos agentes.
+La arquitectura aquí descrita forma parte del primer y segundo entregable de la asignatura *[Arquitectura del Software](http://sies.uniovi.es/ofe-pod-jsf/web/asignatura/infoAsignatura.faces)*, impartida en el grado de *Ingeniería Informática del Software*, *[Escuela de Ingeniería Informática](https://ingenieriainformatica.uniovi.es/)*, *[Universidad de Oviedo](http://www.uniovi.es/)* por los autores de este documento. 
 
-El sistema se ha descompuesto en dos partes: 
+El sistema se ha descompuesto en cuatro partes: 
 * **[Loader](https://github.com/Arquisoft/Loader_e4a.git)**, Este módulo se encarga de cargar los datos de los agentes que podrán enviar incidencias al sistema.
-* **[Agents](https://github.com/Arquisoft/Loader_e4a.git)**,  que consiste en un servicio Web REST que permitirá consultar y obtener información de los agentes que participan en el sistema. 
+* **[Agents](https://github.com/Arquisoft/Loader_e4a.git)**, Este módulo consiste en un servicio Web REST que permitirá consultar y obtener información de los agentes que participan en el sistema. 
+* **[InciManager](PONER ENLACE A GITHUB)**, Este módulo se encarga de tramitar las incidencias que serán enviadas por los agentes.
+* **[InciDashboard](PONER ENLACE A GITHUB)**, Este módulo sirve para visualizar y gestionar las incidencias que ocurren en el sistema
 
 Los estudiantes deberán implementar el software descrito en este documento en dos equipos de 3-5 personas durante 3 semanas. Un equipo desarrollará el módulo Loader y otro equipo desarrollará el módulo Agents.
-En los próximos entregables, los estudiantes crearán la arquitectura e implementarán un prototipo del resto del sistema de participación ciudadana del cual formará parte el sistema actual.
+En las siguientes 3 semanas, los mismos equipos desarrollarán la documentación de los módulos InciManager e InciDashboard. El equipo que anteriormente implementó el módulo Loader se encargará de InciManager, mientras que los integrantes del módulo Agentes harán InciDashboard.
 
 <a name="Requisitos"></a>
 ## Requisitos 
@@ -652,5 +666,4 @@ Las decisiones que han llevado a este diseño son:
 | 12 | AT012 | El uso de un servicio web REST permitirá el acceso automático al sistema a través de software cliente.  |
 | 13 | AT013 | El API del servicio web es simple y contiene la funcionalidad mínima necesaria. La utilización del framework Spring Boot# Documentación de GestUsers: Sistema de Gestión de Usuarios.
 | 14 | AT014 | La utilización del framework Spring Boot facilita el despliegue. Hay varios ejemplos que muestran cómo desplegar aplicaciones basadas en Spring Boot en servidores de producción.  |
-
 
