@@ -726,13 +726,13 @@ Las decisiones que han llevado a este diseño son:
 
 ##### InciDashboard
 
-##### DBManagement
+##### InciManager
 
 #### Comportamiento
 
 ##### InciDashboard
 
-##### DBManagement
+##### InciManager
 
 <a name="InciDashboardDiagrama"></a>
 ### Diagrama contextual
