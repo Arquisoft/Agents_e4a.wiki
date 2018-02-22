@@ -709,3 +709,33 @@ Las decisiones que han llevado a este diseño son:
 | 12 | AT012 | El uso de un servicio web REST permitirá el acceso automático al sistema a través de software cliente.  |
 | 13 | AT013 | El API del servicio web es simple y contiene la funcionalidad mínima necesaria. La utilización del framework Spring Boot# Documentación de GestUsers: Sistema de Gestión de Usuarios.
 | 14 | AT014 | La utilización del framework Spring Boot facilita el despliegue. Hay varios ejemplos que muestran cómo desplegar aplicaciones basadas en Spring Boot en servidores de producción.  |
+
+<a name="InciDashboard"></a>
+## InciDashboard
+
+<a name="InciDashboardPresentacion"></a>
+### Presentación principal
+
+<a name="InciDashboardCatalogo"></a>
+### Catálogo de elementos
+
+<a name="RelacionesInciDashboard"></a>
+#### Relaciones
+
+#### Interfaces/Puertos
+
+##### InciDashboard
+
+##### DBManagement
+
+#### Comportamiento
+
+##### InciDashboard
+
+##### DBManagement
+
+<a name="InciDashboardDiagrama"></a>
+### Diagrama contextual
+
+<a name="InciDashboardJustification"></a>
+### Justificación de decisiones
