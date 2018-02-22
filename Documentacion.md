@@ -206,6 +206,8 @@ En este caso los stakeholders (personas interesadas) son:
 3. Ciudadanos
 4. Responsables políticos del portal
 5. Profesores de la asignatura
+6. Personal de gestión de incidencias
+
 
 Así pues, la lista de stakeholders queda:
 
@@ -216,6 +218,7 @@ Así pues, la lista de stakeholders queda:
 | ST-03 | Agentes | Comprobaciones de los datos | 
 | ST-04 | Responsables políticos del portal | Comprobaciones de los datos | 
 | ST-05 | Profesores de la asignatura | Ambos |  
+| ST-06 | Personal de gestion de incidencias | Visualizión y gestión de las incidencias
 
 > Tabla 1. Lista de Stakeholders e intereses
 
