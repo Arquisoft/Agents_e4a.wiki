@@ -5,6 +5,8 @@ Se trata de un sistema Informático de análisis de incidencias que estará divi
 Cada tipo de usuario estará identificado por una palabra clave. 
 * **Agents**: Servicio Web _REST_ que permitirá consultar y
 obtener información de los agentes, anteriormente citados, que participan en el sistema.
+* **InciManager** : este módulo se encarga de tramitar las incidencias que serán enviadas por los agentes.
+* **InciDashBoard** : este módulo sirve para visualizar y gestionar las incidencias que ocurren en el sistema
 
 En este repositorio nos centraremos en el desarrollo del módulo Agents.
 
