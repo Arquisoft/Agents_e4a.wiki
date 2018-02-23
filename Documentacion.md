@@ -322,7 +322,7 @@ Para el sistema se han identificado los siguientes atributos de calidad:
 | AT015 | Personal de gestión de incidencias podrá visualizar y gestionar las incidencias del sistema | Usabilidad | InciDashBoard |
 | AT016 | Los operarios seran capaces  de controlar sus incidencias creadas, como cambiar su estado, según se hayan procesado o no | Usabilidad | InciDashBoard |
 | AT017 | Si las incidencias tienen valores peligrosos, el sistema notificara a los operarios | Usabilidad | InciDashBoard |
-| AT018 | Monitorización continua por parte del sistema, de ciertos valores, tales como incidencias generadas por sensores, así como d incidencias que estén siendo generadas por las personas o entidades | Disponibilidad| InciDashBoard |
+| AT018 | Monitorización continua por parte del sistema, de ciertos valores, tales como incidencias generadas por sensores, así como de incidencias que estén siendo generadas por las personas o entidades | Disponibilidad| InciDashBoard |
 
 
 <a name="CalidadInteresados"></a>
@@ -346,10 +346,10 @@ Los diferentes atributos de calidad son de interés para alguno de los stakehold
 | AT012 | X |  |  | X | X |  |
 | AT013 | X |  |  | X | X |  |
 | AT014 | X | X |  |  | X |  |
-| AT015 | X | X |  |  | X |  |
-| AT016 | X | X |  |  | X |  |
-| AT017 | X | X |  |  | X |  |
-| AT018 | X | X |  |  | X |  |
+| AT015 | X |  |  |  | X | X |
+| AT016 | X |  |  |  | X | X |
+| AT017 | X |  |  |  | X | X |
+| AT018 | X |  |  |  | X | X |
 
 <a name="Restricciones"></a>
 ## Restricciones
