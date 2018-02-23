@@ -331,7 +331,7 @@ Para el sistema se han identificado los siguientes atributos de calidad:
 Los diferentes atributos de calidad son de interés para alguno de los stakeholders. La siguiente tabla muestra la lista de intereses para el proyecto actual:
 
 | Atributos vs Interesados| ST-01 | ST-02 | ST-03 | ST-04 | ST-05 | ST-06 |
-|--|--|--|--|--|--|
+|--|--|--|--|--|--|--|
 | AT001 | X |  | X | X | X |  |
 | AT002 | X | X |  |  | X |  |
 | AT003 | X | X |  |  | X |  |
