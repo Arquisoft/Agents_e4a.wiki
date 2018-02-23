@@ -748,6 +748,13 @@ Las decisiones que han llevado a este diseño son:
 <a name="RelacionesInciDashboard"></a>
 #### Relaciones
 
+El módulo InciManagement envia las incidencias con la interfaz SendIncident a el módulo InciDashboard  a través de Apache
+Kafka, el cual las procesa mediante la interfaz GetIncidencia. 
+
+Tras manejar la información dada por la incidencia, el sistema enviara una notificación mediante WarningIncident a los operarios del sistema en caso de que alguno de los valores de sus propiedades sea peligrosa.
+
+Esta información sera monotorizada mediante la interfaz IncidentManage y se podrán visualizar mediante la interfaz ShowIncident.
+
 #### Interfaces/Puertos
 
 ##### InciDashboard
