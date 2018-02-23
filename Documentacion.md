@@ -770,6 +770,10 @@ Esta información sera monotorizada mediante la interfaz IncidentManage y se pod
 
 ##### InciManager
 
+| Interface | Tipo | Tecnología | Propiedades |
+|--|--|--|--|
+| SendIncident | | | |
+
 #### Comportamiento
 
 ##### InciDashboard
