@@ -255,10 +255,10 @@ Entre sus objetivos están:
 *	Ser capaz de actualizar otros campos de los usuarios.(Opcional)
 
 <a name="Servicios"></a>
-### Servicios de atención ciudadana
+### Personal de gestión de incidencias
 
-Está formado por los diferentes organismos públicos que podrán usar el sistema para subsanar las incidencias presentadas por los distintos agentes.  
-*	Disponer de información sobre lo que ocurre en el portal tan pronto como sea posible.
+Está formado por un conjunto de operarios que podrán usar el sistema para visualizar y gestionar las incidencias proporcionadas por los agentes del sistema, ya sea personas, sensores o entidades.
+*	Disponer de información sobre la incidencia enviada por el agente tan pronto como sea posible.
 *	Utilizar tecnologías fáciles de usar e interoperables con otros sistemas.
 
 <a name="Profesores"></a>
@@ -322,28 +322,34 @@ Para el sistema se han identificado los siguientes atributos de calidad:
 | AT015 | Personal de gestión de incidencias podrá visualizar y gestionar las incidencias del sistema | Usabilidad | InciDashBoard |
 | AT016 | Los operarios seran capaces  de controlar sus incidencias creadas, como cambiar su estado, según se hayan procesado o no | Usabilidad | InciDashBoard |
 | AT017 | Si las incidencias tienen valores peligrosos, el sistema notificara a los operarios | Usabilidad | InciDashBoard |
+| AT018 | Monitorización continua por parte del sistema, de ciertos valores, tales como incidencias generadas por sensores, así como d incidencias que estén siendo generadas por las personas o entidades | Disponibilidad| InciDashBoard |
+
 
 <a name="CalidadInteresados"></a>
 ### Atributos de calidad e Interesados
 
 Los diferentes atributos de calidad son de interés para alguno de los stakeholders. La siguiente tabla muestra la lista de intereses para el proyecto actual:
 
-| Atributos vs Interesados| ST-01 | ST-02 | ST-03 | ST-04 | ST-05 |
+| Atributos vs Interesados| ST-01 | ST-02 | ST-03 | ST-04 | ST-05 | ST-06 |
 |--|--|--|--|--|--|
-| AT001 | X |  | X | X | X |
-| AT002 | X | X |  |  | X |
-| AT003 | X | X |  |  | X |
-| AT004 | X | X |  |  | X |
-| AT005 | X |  | X |  | X |
-| AT006 | X |  | X | X | X |
-| AT007 | X | X |  |  | X |
-| AT008 | X | X |  |  | X |
-| AT009 | X | X |  |  | X |
-| AT010 | X |  | X | X | X |
-| AT011 | X | X |  |  | X |
-| AT012 | X |  |  | X | X |
-| AT013 | X |  |  | X | X |
-| AT014 | X | X |  |  | X |
+| AT001 | X |  | X | X | X |  |
+| AT002 | X | X |  |  | X |  |
+| AT003 | X | X |  |  | X |  |
+| AT004 | X | X |  |  | X |  |
+| AT005 | X |  | X |  | X |  |
+| AT006 | X |  | X | X | X |  |
+| AT007 | X | X |  |  | X |  |
+| AT008 | X | X |  |  | X |  |
+| AT009 | X | X |  |  | X |  |
+| AT010 | X |  | X | X | X |  |
+| AT011 | X | X |  |  | X |  |
+| AT012 | X |  |  | X | X |  |
+| AT013 | X |  |  | X | X |  |
+| AT014 | X | X |  |  | X |  |
+| AT015 | X | X |  |  | X |  |
+| AT016 | X | X |  |  | X |  |
+| AT017 | X | X |  |  | X |  |
+| AT018 | X | X |  |  | X |  |
 
 <a name="Restricciones"></a>
 ## Restricciones
