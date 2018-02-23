@@ -589,13 +589,13 @@ De manera opcional si aparecen otras situaciones de error se pueden documentar u
 #####	Parser
 Introduce las listas de ciudadanos en el sistema a partir de ficheros Excel formados por filas de ciudadanos, cada una con la siguiente información (excepto la primera fila que contiene las cabeceras):
 
-*Nombre (String)
-*Apellidos (String)
-*Fecha de nacimiento (Date)
-*Email (String con un formato acorde a las convenciones de correo electrónico)
-*NIF u otro número de documento identificativo (DNI, Tarjeta de residencia, etc.), (String formado por dígitos y letras)
-*Residencia / Dirección postal (String)
-*Nacionalidad (String)
+* Nombre (String)
+* Apellidos (String)
+* Fecha de nacimiento (Date)
+* Email (String con un formato acorde a las convenciones de correo electrónico)
+* NIF u otro número de documento identificativo (DNI, Tarjeta de residencia, etc.), (String formado por dígitos y letras)
+* Residencia / Dirección postal (String)
+* Nacionalidad (String)
 
 La invocación se hará mediante un programa batch ejecutado en línea de comando por el administrador del sistema. Durante la importación las listas de ciudadanos, se creará un usuario por cada ciudadano, cuyo nombre de usuario coincidirá con el correo electrónico y se generará una contraseña aleatoria. La combinación adecuada de email/contraseña permitirá al usuario entrar al sistema, acceder a su información y participar en el portal.
 Este componente también creará los emails personales comunicando al usuario que ha sido añadido al Portal de Participación Ciudadana, e informando de su clave de acceso.
@@ -606,10 +606,10 @@ Actualiza la base de datos. [Ver](#DataBase) .
 #####	ReportWriter
 Guarda en un fichero de texto la información de los errores producidos en el proceso de conversión. La información básica a guardar es:
 
-*Fecha
-*Hora
-*Fichero Excel de procedencia
-*Descripción del error (con toda la información necesaria)
+* Fecha
+* Hora
+* Fichero Excel de procedencia
+* Descripción del error (con toda la información necesaria)
 
 <a name="LoaderDiagrama"></a>
 ###	Diagrama contextual
