@@ -783,4 +783,4 @@ Esta información sera monotorizada mediante la interfaz IncidentManage y se pod
 ### Justificación de decisiones
 | Escenario | Atributos de calidad | Justificación |
 |--|--|--|
-| 1 | TC008| La utilización de Apache Kafka que nos permite un sistema de mensajería que nos permite enviar la información de las incidencias un modulo a otro de manera sencilla y eficaz.|
+| 1 | TC008| La utilización de Apache Kafka que es un sistema de mensajería, nos permite enviar la información de las incidencias un modulo a otro de manera sencilla y eficaz.|
