@@ -701,10 +701,6 @@ En caso de que la combinación (email, password) aparezca en la base de datos, l
      "id": identificador,
      "kind": tipo de usuario,
      "kindCode": código numérico del tipo de usuario,
-
-
-
-
     }
 
 En caso de que la combinación (usuario, contraseña y tipo) no aparezca, la respuesta será “404 Not found”.
