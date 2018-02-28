@@ -389,6 +389,8 @@ La aplicación está partida en dos procesos:
 
 * [Loader](#Loader): Este módulo se encarga de cargar los datos de los agentes que podrán enviar incidencias al sistema.
 * [Agents](#Agents): Este módulo consiste en un servicio Web REST que permitirá consultar y obtener información de los agentes que participan en el sistema.
+* [inciDashBoard](#inciDashBoard) : Este módulo se encarga de tramitar las incidencias que serán enviadas por los agentes. El módulo se comunicará con el módulo 2 (Agents) para chequear que los agentes están dados de alta en el sistema
+y tienen permisos para enviar incidencias
 
 Ambos se integran usando el arquitectónico de datos compartidos.
 En el diagrama de contexto de la Figura 1, se muestran las principales interfaces de cada sistema. El subsistema DataBase es común a ambos grupos, por tanto, hay que acordar la tecnología, el modelo de base de datos y el modo de acceso.
