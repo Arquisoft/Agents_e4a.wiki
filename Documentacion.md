@@ -745,9 +745,9 @@ Las decisiones que han llevado a este diseño son:
 #### Relaciones
 
 El módulo InciManagement envia las incidencias con la interfaz SendIncident a el módulo InciDashboard  a través de Apache
-Kafka, el cual las procesa mediante la interfaz GetIncident y las guarda en Incident. 
+Kafka, el cual las procesa mediante la interfaz GetIncidentInfo y maneja sus datos usando GetIncident. 
 
-Tras manejar la información dada por la incidencia, el sistema enviara una notificación mediante WarningIncident a los operarios del sistema en caso de que alguno de los valores de sus propiedades sea peligrosa.
+Tras comprobar la información recibida por la incidencia con CheckIncident, el sistema enviara una notificación mediante WarningIncident a los operarios del sistema en caso de que alguno de los valores de sus propiedades sea peligrosa.
 
 Esta información sera monotorizada mediante la interfaz IncidentManage y se podrán visualizar mediante la interfaz ShowIncident.
 
@@ -757,18 +757,19 @@ Esta información sera monotorizada mediante la interfaz IncidentManage y se pod
 
 | Interface | Tipo | Tecnología | Propiedades |
 |--|--|--|--|
-| GetIncidencia| | | |
-| Incident| | | |
-| WarningIncident | | | |
-| IncidentManage | |  | |
-| ShowIncident| | | |
+| GetIncidentInfo| Interface | Servicio Web | Recibe los datos de la incidencia mediante Apache Kafka. |
+| GetIncident| Interface | Invocación a Métodos | Solicita la información de la incidencia para mostrarla. |
+| CheckIncident| Interface | Invocación a Métodos | Comprueba si en la incidencia hay algún valor peligroso |
+| WarningIncident | Interface | Servicio Web | Envía un aviso a los operarios del sistema notificando del valor peligroso de la incidencia|
+| IncidentManage | Interface | Invocación a Métodos | Monotoriza continuamente de los datos mas relevantes de los sensores asi como los de las incidencias generadas por personas o entidades. |
+| ShowIncident| Interface | Servicio Web | Permite visualizar las incidencias mostrando datos como su posición en un mapa y sus valores. |
 
 
 ##### InciManager
 
 | Interface | Tipo | Tecnología | Propiedades |
 |--|--|--|--|
-| SendIncident | | | |
+| SendIncident | Interface  | | |
 
 #### Comportamiento
 
@@ -783,4 +784,6 @@ Esta información sera monotorizada mediante la interfaz IncidentManage y se pod
 ### Justificación de decisiones
 | Escenario | Atributos de calidad | Justificación |
 |--|--|--|
-| 1 | TC008| La utilización de Apache Kafka que es un sistema de mensajería, nos permite enviar la información de las incidencias un modulo a otro de manera sencilla y eficaz.|
+| ? | AT015| El uso de un servicio web REST nos permitirá mostrar y gestionar las incidencias del sistema de una manera clara y precisa |
+| ? | AT017| La utilización de un sistema de mensajería nos permitirá notificar a los operarios mediante una señal de aviso que les sera enviada en caso de alguno de los valores de una incidencia sea peligroso |
+| ? | AT018| Mediante la utilización de Apache Kafka podemos mantener un flujo constante de mensajes con la información de las incidencias poder mantener así el sistema motorizado en todo momento|
