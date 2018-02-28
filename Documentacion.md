@@ -808,6 +808,6 @@ Esta información sera monotorizada mediante la interfaz IncidentManage y se pod
 ### Justificación de decisiones
 | Escenario | Atributos de calidad | Justificación |
 |--|--|--|
-| ? | AT015| El uso de un servicio web REST nos permitirá mostrar y gestionar las incidencias del sistema de una manera clara y precisa. |
-| ? | AT017| La utilización de un sistema de mensajería nos permitirá notificar a los operarios mediante una señal de aviso que les sera enviada en caso de alguno de los valores de una incidencia sea peligroso. |
-| ? | AT018| Mediante la utilización de Apache Kafka podemos mantener un flujo constante de mensajes con la información de las incidencias poder mantener así el sistema motorizado en todo momento. |
+| 15 | AT015| El uso de un servicio web REST nos permitirá mostrar y gestionar las incidencias del sistema de una manera clara y precisa. |
+| 17 | AT017| La utilización de un sistema de mensajería nos permitirá notificar a los operarios mediante una señal de aviso que les sera enviada en caso de alguno de los valores de una incidencia sea peligroso. |
+| 18 | AT018| Mediante la utilización de Apache Kafka podemos mantener un flujo constante de mensajes con la información de las incidencias poder mantener así el sistema motorizado en todo momento. |
