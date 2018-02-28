@@ -13,9 +13,10 @@
     1.  [Alumnos que realizan la práctica](#Alumnos)
     2.  [Administrador del Sistema](#Administrador)
     3.	[Agentes](#Agentes)
-    4.	[Profesores de la asignatura](#Profesores)
-    5.	[Operarios](#Operarios)
-    6.	[Personal de gestión de incidencias](#Servicios)
+    4.	[Servicio de gestión ciudadana](#Servicios)
+    5.	[Profesores de la asignatura](#Profesores)
+    6.	[Operarios](#Operarios)
+    7.	[Personal de gestión de incidencias](#Gestion)
 5.  [Atributos de calidad](#Calidad)
 	1.  [Lista de atributos de calidad](#ListaCalidad)
 	2.  [Atributos de calidad e Interesados](#CalidadInteresados)
@@ -216,10 +217,11 @@ Así pues, la lista de stakeholders queda:
 |--|--|--|
 | ST-01 | Alumnos que realizan la práctica (ambos grupos) | Ambos |
 | ST-02 | Administrador del Sistema | Carga de ficheros | 
-| ST-03 | Agentes | Comprobaciones de los datos |  
-| ST-04 | Profesores de la asignatura | Ambos |
-| ST-05 | Operarios | Visualizión y gestión de las incidencias
-| ST-06 | Personal de gestion de incidencias | Visualizión y gestión de las incidencias
+| ST-03 | Agentes | Comprobaciones de los datos | 
+| ST-04 | Servicio de gestión ciudadana | Ambos | 
+| ST-05 | Profesores de la asignatura | Ambos |
+| ST-06 | Operarios | Visualización y gestión de las incidencias |
+| ST-07 | Personal de gestión de incidencias | Visualización y gestión de las incidencias |
 
 > Tabla 1. Lista de Stakeholders e intereses
 
@@ -266,6 +268,13 @@ Entre sus objetivos están:
 *	Proponer un trabajo de desarrollo a partir de una documentación que pueda realizarse en el tiempo asignado por los estudiantes de la asignatura
 *	Mostrar a los estudiantes un ejemplo de documentación de arquitectura.
 
+<a name="Servicios"></a>
+### Servicios de atención ciudadana
+
+Está formado por los diferentes organismos públicos que podrán usar el sistema para subsanar las incidencias presentadas por los distintos agentes.
+*	Disponer de información sobre lo que ocurre en el portal tan pronto como sea posible.
+*	Utilizar tecnologías fáciles de usar e interoperables con otros sistemas.
+
 <a name="Operarios"></a>
 ### Operarios
 
@@ -273,7 +282,7 @@ Es el personal encargado de la comunicación con el personal de gestión y la in
 *	Tomar las decisiones cuando haya algun valor de una propiedad peligroso
 *	Cambiar el estado de las incidencias según se vayan procesando
 
-<a name="Servicios"></a>
+<a name="Gestion"></a>
 ### Personal de gestión de incidencias
 
 Está formado por un conjunto de operarios que podrán usar el sistema para visualizar y gestionar las incidencias proporcionadas por los agentes del sistema, ya sea personas, sensores o entidades.
