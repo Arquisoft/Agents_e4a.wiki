@@ -254,12 +254,6 @@ Entre sus objetivos están:
 *	Ser capaz de actualizar la clave de cada usuario.
 *	Ser capaz de actualizar otros campos de los usuarios.(Opcional)
 
-<a name="Servicios"></a>
-### Personal de gestión de incidencias
-
-Está formado por un conjunto de operarios que podrán usar el sistema para visualizar y gestionar las incidencias proporcionadas por los agentes del sistema, ya sea personas, sensores o entidades.
-*	Disponer de información sobre la incidencia enviada por el agente tan pronto como sea posible.
-*	Utilizar tecnologías fáciles de usar e interoperables con otros sistemas.
 
 <a name="Profesores"></a>
 ### Profesores de la asignatura
@@ -270,6 +264,13 @@ Entre sus objetivos están:
 *	Introducir a los estudiantes en el desarrollo de software de forma colaborativa y profesional, mediante desarrollo basado en pruebas (TDD, test-driven design)
 *	Proponer un trabajo de desarrollo a partir de una documentación que pueda realizarse en el tiempo asignado por los estudiantes de la asignatura
 *	Mostrar a los estudiantes un ejemplo de documentación de arquitectura.
+
+<a name="Servicios"></a>
+### Personal de gestión de incidencias
+
+Está formado por un conjunto de operarios que podrán usar el sistema para visualizar y gestionar las incidencias proporcionadas por los agentes del sistema, ya sea personas, sensores o entidades.
+*	Disponer de información sobre la incidencia enviada por el agente tan pronto como sea posible.
+*	Utilizar tecnologías fáciles de usar e interoperables con otros sistemas.
 
 <a name="Calidad"></a>
 ## Atributos de calidad
