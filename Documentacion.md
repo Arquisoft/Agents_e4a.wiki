@@ -762,7 +762,7 @@ Las decisiones que han llevado a este diseño son:
 <a name="InciDashboardPresentacion"></a>
 ### Presentación principal
 
-![inciDashBoard](./images/inciDashBoard)
+![inciDashBoard](./images/inciDashBoard.jpg)
 
 <a name="InciDashboardCatalogo"></a>
 ### Catálogo de elementos
