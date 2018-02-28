@@ -1,4 +1,4 @@
-# Documentación de ¿¿¿¿¿GestUsers????: Sistema de Análisis y Gestión de Incidencias.
+# Sistema de Análisis y Gestión de Incidencias.
 
 ## Índice
 
