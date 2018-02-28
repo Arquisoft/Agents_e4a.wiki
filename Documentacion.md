@@ -1,4 +1,4 @@
-# Sistema de Análisis y Gestión de Incidencias.
+# Documentación de ¿¿¿¿¿GestUsers????: Sistema de Análisis y Gestión de Incidencias.
 
 ## Índice
 
@@ -13,8 +13,9 @@
     1.  [Alumnos que realizan la práctica](#Alumnos)
     2.  [Administrador del Sistema](#Administrador)
     3.	[Agentes](#Agentes)
-    4.	[Personal de gestión de incidencias](#Servicios)
-    5.	[Profesores de la asignatura](#Profesores)
+    4.	[Profesores de la asignatura](#Profesores)
+    5.	[Operarios](#Operarios)
+    6.	[Personal de gestión de incidencias](#Servicios)
 5.  [Atributos de calidad](#Calidad)
 	1.  [Lista de atributos de calidad](#ListaCalidad)
 	2.  [Atributos de calidad e Interesados](#CalidadInteresados)
@@ -204,8 +205,8 @@ En este caso los stakeholders (personas interesadas) son:
 1. Alumnos que realizan la práctica
 2. Administrador del Sistema
 3. Ciudadanos
-4. Responsables políticos del portal
-5. Profesores de la asignatura
+4. Profesores de la asignatura
+5. Operarios
 6. Personal de gestión de incidencias
 
 
@@ -215,9 +216,9 @@ Así pues, la lista de stakeholders queda:
 |--|--|--|
 | ST-01 | Alumnos que realizan la práctica (ambos grupos) | Ambos |
 | ST-02 | Administrador del Sistema | Carga de ficheros | 
-| ST-03 | Agentes | Comprobaciones de los datos | 
-| ST-04 | Responsables políticos del portal | Comprobaciones de los datos | 
-| ST-05 | Profesores de la asignatura | Ambos |  
+| ST-03 | Agentes | Comprobaciones de los datos |  
+| ST-04 | Profesores de la asignatura | Ambos |
+| ST-05 | Operarios | Visualizión y gestión de las incidencias
 | ST-06 | Personal de gestion de incidencias | Visualizión y gestión de las incidencias
 
 > Tabla 1. Lista de Stakeholders e intereses
@@ -264,6 +265,13 @@ Entre sus objetivos están:
 *	Introducir a los estudiantes en el desarrollo de software de forma colaborativa y profesional, mediante desarrollo basado en pruebas (TDD, test-driven design)
 *	Proponer un trabajo de desarrollo a partir de una documentación que pueda realizarse en el tiempo asignado por los estudiantes de la asignatura
 *	Mostrar a los estudiantes un ejemplo de documentación de arquitectura.
+
+<a name="Operarios"></a>
+### Operarios
+
+Es el personal encargado de la comunicación con el personal de gestión y la interacción con el cuadro de mandos. Reciben las incidencias y se encargan de gestionar su estado
+*	Tomar las decisiones cuando haya algun valor de una propiedad peligroso
+*	Cambiar el estado de las incidencias según se vayan procesando
 
 <a name="Servicios"></a>
 ### Personal de gestión de incidencias
