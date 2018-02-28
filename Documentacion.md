@@ -206,8 +206,8 @@ En este caso los stakeholders (personas interesadas) son:
 1. Alumnos que realizan la práctica
 2. Administrador del Sistema
 3. Ciudadanos
-4. Profesores de la asignatura
-5. Operarios
+4. Servicio de gestión ciudadana
+5. Profesores de la asignatura
 6. Personal de gestión de incidencias
 
 
@@ -220,8 +220,7 @@ Así pues, la lista de stakeholders queda:
 | ST-03 | Agentes | Comprobaciones de los datos | 
 | ST-04 | Servicio de gestión ciudadana | Ambos | 
 | ST-05 | Profesores de la asignatura | Ambos |
-| ST-06 | Operarios | Visualización y gestión de las incidencias |
-| ST-07 | Personal de gestión de incidencias | Visualización y gestión de las incidencias |
+| ST-06 | Personal de gestión de incidencias | Visualización y gestión de las incidencias |
 
 > Tabla 1. Lista de Stakeholders e intereses
 
@@ -257,6 +256,12 @@ Entre sus objetivos están:
 *	Ser capaz de actualizar la clave de cada usuario.
 *	Ser capaz de actualizar otros campos de los usuarios.(Opcional)
 
+<a name="Servicios"></a>
+### Servicios de gestión ciudadana
+
+Está formado por los diferentes organismos públicos que podrán usar el sistema para subsanar las incidencias presentadas por los distintos agentes.
+*	Disponer de información sobre lo que ocurre en el portal tan pronto como sea posible.
+*	Utilizar tecnologías fáciles de usar e interoperables con otros sistemas.
 
 <a name="Profesores"></a>
 ### Profesores de la asignatura
@@ -268,19 +273,6 @@ Entre sus objetivos están:
 *	Proponer un trabajo de desarrollo a partir de una documentación que pueda realizarse en el tiempo asignado por los estudiantes de la asignatura
 *	Mostrar a los estudiantes un ejemplo de documentación de arquitectura.
 
-<a name="Servicios"></a>
-### Servicios de atención ciudadana
-
-Está formado por los diferentes organismos públicos que podrán usar el sistema para subsanar las incidencias presentadas por los distintos agentes.
-*	Disponer de información sobre lo que ocurre en el portal tan pronto como sea posible.
-*	Utilizar tecnologías fáciles de usar e interoperables con otros sistemas.
-
-<a name="Operarios"></a>
-### Operarios
-
-Es el personal encargado de la comunicación con el personal de gestión y la interacción con el cuadro de mandos. Reciben las incidencias y se encargan de gestionar su estado
-*	Tomar las decisiones cuando haya algun valor de una propiedad peligroso
-*	Cambiar el estado de las incidencias según se vayan procesando
 
 <a name="Gestion"></a>
 ### Personal de gestión de incidencias
@@ -295,6 +287,7 @@ Está formado por un conjunto de operarios que podrán usar el sistema para visu
 Para el sistema se han identificado los siguientes atributos de calidad:
 * Disponibilidad
   * Disponibilidad del sistema para consultar datos 24x7.
+  * Monitorización continua por parte del sistema, de ciertos valores, tales como incidencias generadas por sensores, así como de incidencias que estén siendo generadas por las personas o entidades
 * Modificabilidad
   * Facilidad de cambio de diversas partes de la aplicación: Cambiar el parser de entrada de listas de agentes para ficheros con nuevos campos o incluso otro tipo de ficheros.
   * Facilidad de cambio de diversas partes de la aplicación: Añadir nueva información al fichero de log
@@ -306,11 +299,14 @@ Para el sistema se han identificado los siguientes atributos de calidad:
   * La consulta de información de un usuario por el servicio web debe ser rápida
 * Seguridad
   * Garantizar la confidencialidad de los datos.
+  * Si las incidencias tienen valores peligrosos, el sistema notificara a los operarios.
 * Testabilidad
   * Debe ser posible chequear automáticamente que los datos del fichero se cargan adecuadamente
   * Debe ser posible chequear que el servicio Web se comporta de forma adecuada
 * Usabilidad
   * El sistema de carga de datos debe poder ser usado por usuarios administradores de sistema familiarizados con herramientas tipo Unix.
+  * El personal de gestión de incidencias podrá visualizar y gestionar las incidencias del sistema.
+  * Los operarios seran capaces de controlar sus incidencias creadas, como cambiar su estado, según se hayan procesado o no.
 * Interoperabilidad
   * El presente sistema será usado por el Sistema de Gestión de Usuarios, el cual delegará en el sistema actual la gestión de agentes. El subsistema Loader deberá ser utilizado por un proceso automático para consultar el estado de los usuarios que quieran publicar incidencias.
 * Simplicidad
@@ -339,8 +335,10 @@ Para el sistema se han identificado los siguientes atributos de calidad:
 | AT014 | El sistema debe ser fácilmente desplegable | Desplegabilidad | Loader y Agents |
 | AT015 | Personal de gestión de incidencias podrá visualizar y gestionar las incidencias del sistema | Usabilidad | InciDashBoard |
 | AT016 | Los operarios seran capaces  de controlar sus incidencias creadas, como cambiar su estado, según se hayan procesado o no | Usabilidad | InciDashBoard |
-| AT017 | Si las incidencias tienen valores peligrosos, el sistema notificara a los operarios | Usabilidad | InciDashBoard |
+| AT017 | Si las incidencias tienen valores peligrosos, el sistema notificara a los operarios | Seguridad| InciDashBoard |
 | AT018 | Monitorización continua por parte del sistema, de ciertos valores, tales como incidencias generadas por sensores, así como de incidencias que estén siendo generadas por las personas o entidades | Disponibilidad| InciDashBoard |
+| AT019 | Ofrecer diferentes visualizaciones tanto gráficas como estadísticas de las incidencias (Opcional) | Disponibilidad | InciDashBoard |
+| AT020 | El sistema tendrá un módulo de administracion para que el personal administrativo pueda configurar el comportamiento del sistema de forma interactiva (Opcional) | Usabilidad | IncDashBoard
 
 
 <a name="CalidadInteresados"></a>
@@ -348,26 +346,28 @@ Para el sistema se han identificado los siguientes atributos de calidad:
 
 Los diferentes atributos de calidad son de interés para alguno de los stakeholders. La siguiente tabla muestra la lista de intereses para el proyecto actual:
 
-| Atributos vs Interesados| ST-01 | ST-02 | ST-03 | ST-04 | ST-05 | ST-06 | ST-07 |
-|--|--|--|--|--|--|--|--|
-| AT001 | X |  | X | X | X |  |  |
-| AT002 | X | X |  |  | X |  |  |
-| AT003 | X | X |  |  | X |  |  |
-| AT004 | X | X |  |  | X |  |  |
-| AT005 | X |  | X |  | X |  |  |
-| AT006 | X |  | X | X | X |  |  |
-| AT007 | X | X |  |  | X |  |  |
-| AT008 | X | X |  |  | X |  |  |
-| AT009 | X | X |  |  | X |  |  |
-| AT010 | X |  | X | X | X |  |  |
-| AT011 | X | X |  |  | X |  |  |
-| AT012 | X |  |  | X | X |  |  |
-| AT013 | X |  |  | X | X |  |  |
-| AT014 | X | X |  |  | X |  |  |
-| AT015 | X |  |  |  | X |  | X |
-| AT016 | X |  |  | X | X | X |  |
-| AT017 | X |  |  |  | X | X | X |
-| AT018 | X |  |  |  | X | X | X |
+| Atributos vs Interesados| ST-01 | ST-02 | ST-03 | ST-04 | ST-05 | ST-06 |
+|--|--|--|--|--|--|--|
+| AT001 | X |  | X | X | X |  |
+| AT002 | X | X |  |  | X |  |
+| AT003 | X | X |  |  | X |  |
+| AT004 | X | X |  |  | X |  |
+| AT005 | X |  | X |  | X |  |
+| AT006 | X |  | X | X | X |  |
+| AT007 | X | X |  |  | X |  |
+| AT008 | X | X |  |  | X |  |
+| AT009 | X | X |  |  | X |  |
+| AT010 | X |  | X | X | X |  |
+| AT011 | X | X |  |  | X |  |
+| AT012 | X |  |  | X | X |  |
+| AT013 | X |  |  | X | X |  |
+| AT014 | X | X |  |  | X |  |
+| AT015 | X |  |  |  | X |  |
+| AT016 | X |  |  | X | X | X |
+| AT017 | X |  |  |  | X | X |
+| AT018 | X |  |  |  | X | X |
+| AT019 | X |  |  |  | X | X |
+| AT020 | X |  |  |  | X | X |
 
 <a name="Restricciones"></a>
 ## Restricciones
@@ -456,6 +456,8 @@ A continuación se muestra una tabla con la lista de escenarios identificados.
 | 16 | Sistema de Incidencias  | Petición de cambiar el estado de las incidencias  | Tiempo de ejecución | inciDashBoard  | El estado se cambia adecuadamente o se genera el error identificando el problema | Varios segundos | **AT-016** |  
 | 17 | Sistema de Incidencias| Controlar los valores peligrosos de las incidencias  | Tiempo de ejecución| inciDashBoard  | El sistema envía un aviso del valor peligroso a los operarios | Varios segundos | **AT-017** | 
 | 18 | Desarrollador  | Petición para poder monitorizar de forma continua las incidencias, el agente solo podrá seguir sus incidencias  | Desarrollo | inciDashBoard  | El sistema recibe la respuesta adecuada | Varios segundos | **AT-018** |
+| 19 | Personal de gestión de incidencias| Visualización gráfica o estadística de las incidencias  | Desarrollo | inciDashBoard  | El sistema recibe la respuesta adecuada | Varios segundos | **AT-019** |
+| 20 | Personal de gestión de incidencias | Cambiar la configuracion del comportamiento del sistema de forma interactiva | Desarrollo | inciDashBoard | El sistema recibe la respuesta adecuada | Varios segundos | **AT-20**|
 
 > Tabla 6. Lista de escenarios de calidad
 
