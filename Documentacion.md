@@ -61,7 +61,7 @@ El sistema se ha descompuesto en cuatro partes:
 * **[Loader](https://github.com/Arquisoft/Loader_e4a.git)**, Este módulo se encarga de cargar los datos de los agentes que podrán enviar incidencias al sistema.
 * **[Agents](https://github.com/Arquisoft/Agents_e4a.git)**, Este módulo consiste en un servicio Web REST que permitirá consultar y obtener información de los agentes que participan en el sistema. 
 * **[InciManager](PONER ENLACE A GITHUB)**, Este módulo se encarga de tramitar las incidencias que serán enviadas por los agentes.
-* **[InciDashboard](PONER ENLACE A GITHUB)**, Este módulo sirve para visualizar y gestionar las incidencias que ocurren en el sistema
+* **[InciDashboard](PONER ENLACE A GITHUB)**, Se comunica con el módulo Incidence Manager para recibir las incidencias del sistema con sus propiedades, y de esta manera poder visualizarlas, gestionarlas y asignarlas a operarios.
 
 Los estudiantes deberán implementar el software descrito en este documento en dos equipos de 3-5 personas durante 3 semanas. Un equipo desarrollará el módulo Loader y otro equipo desarrollará el módulo Agents.
 
