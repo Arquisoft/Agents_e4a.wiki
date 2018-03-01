@@ -769,15 +769,19 @@ Las decisiones que han llevado a este diseño son:
 <a name="InciDashboardCatalogo"></a>
 ### Catálogo de elementos
 
+| Elemento |  Propiedades |
+|--|--|
+| InciDashboard | Se encarga de recibir las incidencias ya verificadas por el módulo InciManager. Además, hace de controlador gestionando las incidencias recibidas para su posterior visualización en la web y la posible asignación de éstas a los operarios. |
+| KafkaAdapter | Sirve de adaptador para el uso de la tecnología Apache Kafka. Se encarga de notificar las incidencias al InciDashboard. |
+
 <a name="RelacionesInciDashboard"></a>
 #### Relaciones
 
-El módulo InciManager envia las incidencias con la interfaz SendIncident a el módulo InciDashboard  a través de Apache
-Kafka, el cual las procesa mediante la interfaz GetIncidentInfo y maneja sus datos usando GetIncident. 
+El componente KafkaAdapter recibe la información de las incidencias enviadas por el resto del sistema, utilizando Apache Kafka y se comunica con el componente InciDashboard, notificándole estas incidencias.
 
-Tras comprobar la información recibida por la incidencia con CheckIncident, el sistema enviará una notificación mediante WarningIncident a los operarios del sistema en caso de que alguno de los valores de sus propiedades sea peligrosa.
+Tras comprobar la información recibida de la incidencia, el componente InciDashboard enviará una notificación mediante WarningIncident a los operarios del sistema en caso de que alguno de los valores de sus propiedades sea peligrosa. También utiliza la interfaz IncidentManage para que los operarios puedan cambiar el estado de la incidencia.
 
-Esta información será monotorizada mediante la interfaz IncidentManage y se podrá visualizar mediante la interfaz ShowIncident.
+Esta información será mostrada y monotorizada mediante la interfaz WebService y se podrá visualizar en la web.
 
 #### Interfaces/Puertos
 
@@ -785,25 +789,29 @@ Esta información será monotorizada mediante la interfaz IncidentManage y se po
 
 | Interface | Tipo | Tecnología | Propiedades |
 |--|--|--|--|
-| GetIncidentInfo| Interface | Servicio Web | Recibe los datos de la incidencia mediante Apache Kafka. |
-| GetIncident| Interface | Invocación a Métodos | Solicita la información de la incidencia para mostrarla. |
-| CheckIncident| Interface | Invocación a Métodos | Comprueba si en la incidencia hay algún valor peligroso |
-| WarningIncident | Interface | Servicio Web | Envía un aviso a los operarios del sistema notificando del valor peligroso de la incidencia|
-| IncidentManage | Interface | Invocación a Métodos | Monotoriza continuamente de los datos mas relevantes de los sensores asi como los de las incidencias generadas por personas o entidades. |
-| ShowIncident| Interface | Servicio Web | Permite visualizar las incidencias mostrando datos como su posición en un mapa y sus valores. |
+| WebService | Interface |  | Monotoriza continuamente de los datos mas relevantes de los sensores asi como los de las incidencias generadas por personas o entidades. |
+| WarningIncident | Interface |  | Envía un aviso a los operarios del sistema notificando del valor peligroso de la incidencia. |
+| IncidentManage | Interface |  | Permite a los operarios gestionar las incidencias asignadas, cambiando el estado de la misma. |
 
 
-##### InciManager
+##### KafkaAdapter
 
 | Interface | Tipo | Tecnología | Propiedades |
 |--|--|--|--|
-| SendIncident | Interface  | Servicio Web | Envía mediante Apache Kafka la información de las incidencias. |
+| GetIncident | Interface  | Recibe las incidencia del sistema y se la comunica al cuadro de mandos. |
 
 #### Comportamiento
 
 ##### InciDashboard
 
-##### InciManager
+Recibe las incidencias del KafkaAdapter y se encarga de gestionarlas.
+Implementa la interfaz WebService, que mediante tecnología Backed y Fronted, se encarga de la visualización en la web, de la monotorización y visualización de los datos de las incidencias, así como de su geolocalización mediante el consumo de servicios web.
+Se implementa también la interfaz WarningIncident, en la que se mandará un aviso a los operarios de manera interna en el sistema, de que la incidencia asignada contiene valores peligrosos.
+Por último, la interfaz IncidentManage permite a los operarios cambiar el estado de la incidencia asignada, que tendrá que cambiar en consecuencia en la base de datos.
+
+##### KafkaAdapter
+
+Adaptará la información de la incidencia enviada por el sistema utilizando Apache Kafka, para la posterior comunicación con el componente InciDashboard.
 
 <a name="InciDashboardDiagrama"></a>
 ### Diagrama contextual
