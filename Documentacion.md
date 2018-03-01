@@ -472,7 +472,7 @@ En los próximos párrafos se describirán algunas de las vistas identificadas y
 | Loader | ST-01, ST-02, ST-04, ST-05 | AT002, AT003, AT004, AT007, AT008 y AT010, AT011, AT013 | 2, 3, 4, 7, 8, 10, 11, 13 |
 | Agents | ST-01, ST-03, ST-04, ST-05 | AT001, AT005, AT006, AT008, AT009, AT012, AT013 | 1, 5, 6, 8, 9, 12, 13 |
 | InciManager | | | |
-| InciDashBoard | ST-01, ST-04, ST-05, ST06 | AT015, AT016, AT017, AT018, AT019, AT020 | 15, 16, 17, 18, 19,20 |
+| InciDashBoard | ST-01, ST-04, ST-05, ST06 | AT015, AT016, AT017, AT018, AT019, AT020 | 15, 16, 17, 18, 19, 20 |
 
 En los catálogos y en las vistas se han definido tanto los elementos obligatorios como opcionales (voluntarios). Es responsabilidad de cada equipo eliminar los que no vaya a implementar.
 
@@ -758,7 +758,7 @@ Las decisiones que han llevado a este diseño son:
 | 13 | AT013 | El API del servicio web es simple y contiene la funcionalidad mínima necesaria. La utilización del framework Spring Boot# Documentación de GestUsers: Sistema de Gestión de Usuarios.
 | 14 | AT014 | La utilización del framework Spring Boot facilita el despliegue. Hay varios ejemplos que muestran cómo desplegar aplicaciones basadas en Spring Boot en servidores de producción.  |
 
-<a name="InciDashboard"></a>
+<a name="VistasInciDashboard"></a>
 ## InciDashboard
 
 <a name="InciDashboardPresentacion"></a>
