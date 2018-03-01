@@ -774,7 +774,7 @@ Las decisiones que han llevado a este diseño son:
 El módulo InciManager envia las incidencias con la interfaz SendIncident a el módulo InciDashboard  a través de Apache
 Kafka, el cual las procesa mediante la interfaz GetIncidentInfo y maneja sus datos usando GetIncident. 
 
-Tras comprobar la información recibida por la incidencia con CheckIncident, el sistema enviará una notificación mediante WarningIncident a los operarios del sistema en caso de que alguno de los valores de sus propiedades sea peligrosa.
+Tras comprobar la información recibida por la incidencia el sistema enviará una notificación mediante WarningIncident a los operarios del sistema en caso de que alguno de los valores de sus propiedades sea peligrosa.
 
 Esta información será monotorizada mediante la interfaz IncidentManage y se podrá visualizar mediante la interfaz ShowIncident.
 
