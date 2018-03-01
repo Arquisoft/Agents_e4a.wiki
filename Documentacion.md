@@ -175,7 +175,7 @@ Este módulo tiene las siguiente ampliaciones:
 
 El cuadro de mandos está pensado para que sea utilizado por el personal de gestión de incidencias, que podrá visualizar y gestionar las incidencias que ocurren en el sistema.
 
-Este módulo recibirá las incidencias suministradas por el módulo 3 (InciManagement) a través de Apache Kafka.
+Este módulo recibirá las incidencias suministradas por el módulo 3 (InciManager) a través de Apache Kafka.
 Ciertos agentes, como los sensores, estarán enviando continuamente incidencias, con los valores de ciertas propiedades. El cuadro de mandos se configurará indicando qué valores pueden permitirse en ciertas propiedades y cómo clasificar los valores de otras propiedades.
 
 En caso de que los valores de ciertas propiedades sean peligrosos, el sistema enviará un aviso a los operarios para que comprueben dichos valores.
@@ -409,7 +409,7 @@ La aplicación está partida en dos procesos:
 * [inciDashBoard](#inciDashBoard) : Este módulo se encarga de tramitar las incidencias que serán enviadas por los agentes. El módulo se comunicará con el módulo 2 (Agents) para chequear que los agentes están dados de alta en el sistema
 y tienen permisos para enviar incidencias
 
-Ambos se integran usando el arquitectónico de datos compartidos.
+Ambos se integran usando el patrón arquitectónico de datos compartidos.
 En el diagrama de contexto de la Figura 1, se muestran las principales interfaces de cada sistema. El subsistema DataBase es común a ambos grupos, por tanto, hay que acordar la tecnología, el modelo de base de datos y el modo de acceso.
 
 
@@ -449,15 +449,15 @@ A continuación se muestra una tabla con la lista de escenarios identificados.
 | 9 | Agentes| Accede a la aplicación | Tiempo de ejecución | Agents | Cada agente puede acceder a sus datos, pero no a los datos de otros agentes| El acceso a los datos se permite solamente cuando la información de usuario/contraseña/tipo son correctas. | **AT009** |
 | 10 | Administrador del Sistema | Carga un fichero Excel en la base de datos | Tiempo de ejecución | Parser, DBUpdate y ReportWriter | El proceso de carga se realiza de una forma fiable y es posible chequear que los datos han sido cargados adecuadamente. | No hay errores en la base de datos ni registros duplicados. Ningún agente tiene menos información que la requerida. | **AT010** |
 | 11 | Administrador del Sistema | Carga un fichero Excel en la base de datos | Tiempo de ejecución | Parser, DBUpdate y ReportWriter | El proceso de carga se comporta de una forma habitual y las opciones son fáciles de comprender | El sistema muestra ayuda si el usuario la solicita. Los mensajes de error y otra información son comprensibles por personal técnico | **AT011** |
-| 12 | Sistema de Participación Ciudadana | Accede al servicio Web | Tiempo de ejecución | Agents | El sistema de Participación Ciudadana solicita información sobre un usuario pasando una combinación de usuario, contraseña y tipo | Se envía respuesta 200 OK si la combinación aparece en el sistema o error en caso contrario | **AT012** |
+| 12 | Sistema de Incidencias | Accede al servicio Web | Tiempo de ejecución | Agents | El sistema de Incidencias solicita información sobre un usuario pasando una combinación de usuario, contraseña y tipo | Se envía respuesta 200 OK si la combinación aparece en el sistema o error en caso contrario | **AT012** |
 | 13 | Desarrollador | Implementa el sistema | Desarrollo | Agents, Loader | Los desarrolladores pueden implementar el sistema | El sistema puede implementarse en 2 semanas | **AT013** |
 | 14 | Administrador del Sistema | Despliega el sistema | Despliegue | Loader, Agents | El sistema es desplegado en un entorno de producción | El sistema puede desplegarse en menos de una hora | **AT014** |
-| 15 | Sistema de Incidencias  | Petición de visualización y gestión de las incidencias  | Tiempo de ejecución | inciDashBoard  | El sistema recibe la información envidada mediante Apache Kafka | Varios segundos | **AT-015** | 
-| 16 | Sistema de Incidencias  | Petición de cambiar el estado de las incidencias  | Tiempo de ejecución | inciDashBoard  | El estado se cambia adecuadamente o se genera el error identificando el problema | Varios segundos | **AT-016** |  
-| 17 | Sistema de Incidencias| Controlar los valores peligrosos de las incidencias  | Tiempo de ejecución| inciDashBoard  | El sistema envía un aviso del valor peligroso a los operarios | Varios segundos | **AT-017** | 
-| 18 | Desarrollador  | Petición para poder monitorizar de forma continua las incidencias, el agente solo podrá seguir sus incidencias  | Desarrollo | inciDashBoard  | El sistema recibe la respuesta adecuada | Varios segundos | **AT-018** |
-| 19 | Personal de gestión de incidencias| Visualización gráfica o estadística de las incidencias  | Desarrollo | inciDashBoard  | El sistema recibe la respuesta adecuada | Varios segundos | **AT-019** |
-| 20 | Personal de gestión de incidencias | Cambiar la configuracion del comportamiento del sistema de forma interactiva | Desarrollo | inciDashBoard | El sistema recibe la respuesta adecuada | Varios segundos | **AT-20**|
+| 15 | Sistema de Incidencias  | Petición de visualización y gestión de las incidencias  | Tiempo de ejecución | inciDashBoard  | El sistema recibe la información envidada mediante Apache Kafka | 5 segundos | **AT-015** | 
+| 16 | Sistema de Incidencias  | Petición de cambiar el estado de las incidencias  | Tiempo de ejecución | inciDashBoard  | El estado se cambia adecuadamente o se genera el error identificando el problema | 5 segundos | **AT-016** |  
+| 17 | Sistema de Incidencias| Controlar los valores peligrosos de las incidencias  | Tiempo de ejecución| inciDashBoard  | El sistema envía un aviso del valor peligroso a los operarios | 5 segundos | **AT-017** | 
+| 18 | Desarrollador  | Petición para poder monitorizar de forma continua las incidencias, el agente solo podrá seguir sus incidencias  | Desarrollo | inciDashBoard  | El sistema recibe la respuesta adecuada | 5 segundos | **AT-018** |
+| 19 | Personal de gestión de incidencias| Visualización gráfica o estadística de las incidencias  | Desarrollo | inciDashBoard  | El sistema recibe la respuesta adecuada | 5 segundos | **AT-019** |
+| 20 | Personal de gestión de incidencias | Cambiar la configuracion del comportamiento del sistema de forma interactiva | Desarrollo | inciDashBoard | El sistema recibe la respuesta adecuada | 5 segundos | **AT-20**|
 
 > Tabla 6. Lista de escenarios de calidad
 
@@ -553,11 +553,11 @@ Este módulo encapsulará las operaciones de acceso a la base de datos así como
 ##### InciDashBoard
 El cuadro de mandos está pensado para que sea utilizado por el personal de gestión de incidencias, que podrá visualizar y gestionar las incidencias que ocurren en el sistema.
 
-Este módulo recibirá las incidencias suministradas por el módulo 3 (InciManagement) a través de Apache Kafka
+Este módulo recibirá las incidencias suministradas por el módulo 3 (InciManager) a través de Apache Kafka
 
-Además, puede añadir las siguientes funcionalidades:
-*	Opcionalmente, el sistema ofrecerá un módulo de administración que permitirá al personal administrativo configurar el comportamiento del sistema de forma interactiva. Por ejemplo, podrá utilizarse para establecer qué tipos de incidencias se asignan a qué grupos de operarios, así como configurar los permisos que los diferentes operarios tienen para asignar o gestionar incidencias.
-*  Opcionalmente, el sistema podrá ofrecer diferentes visualizaciones gráficas o estadísticas de las incidencias.
+Además, puede añadir las siguientes funcionalidades opcionales:
+*	El sistema ofrecerá un módulo de administración que permitirá al personal administrativo configurar el comportamiento del sistema de forma interactiva. Por ejemplo, podrá utilizarse para establecer qué tipos de incidencias se asignan a qué grupos de operarios, así como configurar los permisos que los diferentes operarios tienen para asignar o gestionar incidencias.
+*  El sistema podrá ofrecer diferentes visualizaciones gráficas o estadísticas de las incidencias.
 
 <a name="VistasLoader"></a>
 ## Loader
