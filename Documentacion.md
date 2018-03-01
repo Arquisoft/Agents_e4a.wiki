@@ -786,7 +786,6 @@ Esta información será monotorizada mediante la interfaz IncidentManage y se po
 |--|--|--|--|
 | GetIncidentInfo| Interface | Servicio Web | Recibe los datos de la incidencia mediante Apache Kafka. |
 | GetIncident| Interface | Invocación a Métodos | Solicita la información de la incidencia para mostrarla. |
-| CheckIncident| Interface | Invocación a Métodos | Comprueba si en la incidencia hay algún valor peligroso |
 | WarningIncident | Interface | Servicio Web | Envía un aviso a los operarios del sistema notificando del valor peligroso de la incidencia|
 | IncidentManage | Interface | Invocación a Métodos | Monotoriza continuamente de los datos mas relevantes de los sensores asi como los de las incidencias generadas por personas o entidades. |
 | ShowIncident| Interface | Servicio Web | Permite visualizar las incidencias mostrando datos como su posición en un mapa y sus valores. |
