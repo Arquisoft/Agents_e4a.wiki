@@ -1,4 +1,4 @@
-# Sistema de Análisis y Gestión de Incidencias. 
+# Documentación de GestUsers: Sistema de Gestión de Usuarios.
 
 ## Índice
 
@@ -17,6 +17,7 @@
     5.	[Profesores de la asignatura](#Profesores)
     6.	[Operarios](#Operarios)
     7.	[Personal de gestión de incidencias](#Gestion)
+    8.	[Responsables políticos del portal](#Politicos)
 5.  [Atributos de calidad](#Calidad)
 	1.  [Lista de atributos de calidad](#ListaCalidad)
 	2.  [Atributos de calidad e Interesados](#CalidadInteresados)
@@ -39,31 +40,31 @@
 		2.  [Catálogo de elementos](#AgentsCatalogo)
 		3.  [Diagrama contextual](#AgentsDiagrama)
 		4.  [Justificación de las decisiones](#AgentsJustification)
-	4.  [InciManager](#VistasInciManager)
-		1.  [Presentación principal](#InciManagerPresentacion)
+	4.  [InciManager](#VistaInciManager)
+		1.  [Presentación principal](#PresentacionInciManager)
 		2.  [Catálogo de elementos](#InciManagerCatalogo)
 		3.  [Diagrama contextual](#InciManagerDiagrama)
-		4.  [Justificación de las decisiones](#InciManagerJustification)
+		4.  [Justificación de las decisiones](#JustificacionInciManager)
 	5.  [InciDashboard](#VistasInciDashboard)
-		1.  [Presentación principal](#InciDashboardPresentacion)
-		2.  [Catálogo de elementos](#InciDashboardCatalogo)
-		3.  [Diagrama contextual](#InciDashboardDiagrama)
+		1.  [Presentación principal](#PresentacionInciManager)
+		2.  [Catálogo de elementos](#CatalogoInciManager)
+		3.  [Diagrama contextual](#DiagramaInciManager)
 		4.  [Justificación de las decisiones](#InciDashboardJustification)
-10.  Bibliografía
+10.  [Bibliografía](#Bibliografia)
 
 ----------
 
 <a name="IntroduccionObjetivos"></a>
 ## Introducción y Objetivos 
 
-El objetivo de este documento es definir la estructura de una arquitectura para el análisis y gestión de incidencias que pueda ser utilizada. 
+El objetivo de este documento es definir la estructura de una arquitectura para el análisis y gestión de incidencias que pueda ser reutilizada. El objetivo de este documento es definir la estructura de una arquitectura para gestión de incidendias que pueda ser reutilizada. Aunque el sistema aquí descrito tiene funcionalidad propia, el objetivo es que pueda integrarse como parte de un sistema general de participación de diversos agentes.
 La arquitectura aquí descrita forma parte del primer y segundo entregable de la asignatura *[Arquitectura del Software](http://sies.uniovi.es/ofe-pod-jsf/web/asignatura/infoAsignatura.faces)*, impartida en el grado de *Ingeniería Informática del Software*, *[Escuela de Ingeniería Informática](https://ingenieriainformatica.uniovi.es/)*, *[Universidad de Oviedo](http://www.uniovi.es/)* por los autores de este documento. 
 
 El sistema se ha descompuesto en cuatro partes: 
 * **[Loader](https://github.com/Arquisoft/Loader_e4a.git)**, Este módulo se encarga de cargar los datos de los agentes que podrán enviar incidencias al sistema.
 * **[Agents](https://github.com/Arquisoft/Agents_e4a.git)**, Este módulo consiste en un servicio Web REST que permitirá consultar y obtener información de los agentes que participan en el sistema. 
-* **[InciManager](PONER ENLACE A GITHUB)**, Este módulo se encarga de tramitar las incidencias que serán enviadas por los agentes.
-* **[InciDashboard](PONER ENLACE A GITHUB)**, Se comunica con el módulo Incidence Manager para recibir las incidencias del sistema con sus propiedades, y de esta manera poder visualizarlas, gestionarlas y asignarlas a operarios.
+* **InciManager** Se encargará de tramitar las incidencias que serán enviadas por los agentes. Este se comunicará con [Agents](https://github.com/Arquisoft/Loader_e4a.git) para comprobar que los agentes dados de alta en el sistema si tienen permisos para enviar incidencias.
+* **InciDashboard** Se comunica con el módulo Incidence Manager para recibir las incidencias del sistema con sus propiedades, y de esta manera poder visualizarlas, gestionarlas y asignarlas a operarios.
 
 Los estudiantes deberán implementar el software descrito en este documento en dos equipos de 3-5 personas durante 3 semanas. Un equipo desarrollará el módulo Loader y otro equipo desarrollará el módulo Agents.
 
@@ -75,7 +76,7 @@ La gestión de incidencias se hará siguiendo un esquema de cuatro partes:
  
 * **Loader**: Este módulo se encarga de cargar los datos de los agentes que podrán enviar incidencias al sistema.
 * **Agents**: Este módulo consiste en un servicio Web REST que permitirá consultar y obtener información de los agentes que participan en el sistema.
-* **InciManager**, Este módulo se encarga de tramitar las incidencias que serán enviadas por los agentes.
+* **InciManager**, Este módulo se encarga de tramitar las incidencias que serán enviadas por los agentes y además comprobará que estos están dados de alta en el sistema y tienen permisos para el envío de las incidencias.
 * **InciDashboard**, Este módulo sirve para visualizar y gestionar las incidencias que ocurren en el sistema.
 
 <a name="Loader"></a>
@@ -154,21 +155,49 @@ Por último, se plantearán posibles ampliaciones para este módulo:
 <a name="InciManager"></a>
 ### InciManager
 
-Este módulo se encarga de tramitar las incidencias que serán enviadas por los agentes. El módulo se comunicará con el módulo 2 (Agents) para chequear que los agentes están dados de alta en el sistema y tienen permisos para enviar incidencias.
-Pueden existir diferentes tipos de agentes para enviar incidencias: personas, entidades, sensores, etc. El tipo de agentes no está predeterminado, sino que se obtendrá del mismo fichero maestro descrito en el primer entregable.
+Este módulo se encarga de tramitar las incidencias que serán enviadas por los agentes. El módulo
+se comunicará con el módulo [Agent](#Agent) para chequear que los agentes están dados de alta en el sistema
+y tienen permisos para enviar incidencias.
 
-Cada incidencia puede contener los siguientes campos: nombre de usuario y password, nombre de la incidencia, descripción, localización (se obtendrá automáticamente del dispositivo si es posible), etiquetas (lista de palabras separadas por comas que permitirán categorizar las incidencias), información adicional (fotos, vídeos, etc.). Algunas incidencias podrán también contener una lista de campos con la forma "propiedad/valor", donde el campo propiedad indica un nombre de propiedad, y el campo valor, indica el valor de dicha propiedad.
+Pueden existir diferentes tipos de agentes para enviar incidencias: personas, entidades, sensores, etc. El
+tipo de agentes no está predeterminado, sino que se obtendrá del mismo fichero maestro descrito en el
+primer entregable.
 
-En caso de que la combinación "nombre de usuario/password" sea incorrecta, las incidencias no serán procesadas y se informará del error. Si la combinación es correcta, se procesarán las incidencias y se enviará la incidencia procesada a Apache Kafka para su posterior análisis por parte del módulo 4 (InciDashboard).
-Los sensores pueden estar enviando incidencias de forma continua dependiendo de cómo estén configurados. Por ejemplo, un sensor de temperatura puede estar configurado para emitir incidencias cada hora con información sobre la temperatura en un determinado lugar.
+Cada incidencia puede contener los siguientes campos:
 
-Las incidencias adquirirán un estado (abierta, en proceso, cerrada, anulada) así como otra información generada por el sistema (persona/entidad asignada para resolver la incidencia), comentarios sobre la incidencia realizados por los operarios, etc. Las incidencias también pueden tener una caducidad, por ejemplo, en el caso de las incidencias que pueda enviar un sensor de temperatura, si se envían cada hora, tendrán una hora de caducidad).
-El sistema solamente almacenará un subconjunto de las incidencias enviadas (por ejemplo las enviadas por personas o entidades, o algunos valores específicos enviados por los sensores). Las cuales podrán consultar las incidencias que han enviado utilizando el nombre de usuario y la clave asignadas en el módulo 1. Cada agente podrá tener acceso a todas las incidencias que ha enviado y realizar un seguimiento de las mismas.
+* Nombre de usuario.
+* Password.
+* Nombre de la incidencia .
+* Descripción.
+* Localización (se obtendrá automáticamente del dispositivo si es posible).
+* Etiquetas(lista de palabras separadas por comas que permitirán categorizar las incidencias).
+* Información adicional(fotos, vídeos, etc.).
 
-Este módulo tiene las siguiente ampliaciones:
+Algunas incidencias podrán también contener una lista de campos con la forma
+_"propiedad/valor"_, donde el campo propiedad indica un nombre de propiedad, y el campo valor, indica el
+valor de dicha propiedad.
 
-* En el caso de personas o entidades, el módulo de envío de incidencias ofrecerá un interfaz conversacional mediante un chat-bot que irá preguntando información al usuario sobre la incidencia.
-* Se desarrollará un sistema de notificación de incidencias, que enviará las incidencias de ciertos tipos a los operarios que se asignen.
+En caso de que la combinación "nombre de usuario/password" sea incorrecta, las incidencias no serán
+procesadas y se informará del error. Si la combinación es correcta, se procesarán las incidencias y se enviará
+la incidencia procesada a Apache Kafka para su posterior análisis por parte del módulo [InciDashboard](#InciDashboard).
+
+Los sensores pueden estar enviando incidencias de forma continua dependiendo de cómo estén
+configurados.
+
+Las incidencias adquirirán un estado (abierta, en proceso, cerrada, anulada) así como otra información
+generada por el sistema (persona/entidad asignada para resolver la incidencia), comentarios sobre la
+incidencia realizados por los operarios, etc. Las incidencias también pueden tener una caducidad.
+
+El sistema solamente almacenará un subconjunto de las incidencias enviadas (por ejemplo las enviadas por
+personas o entidades, o algunos valores específicos enviados por los sensores). Las cuales podrán consultar
+las incidencias que han enviado utilizando el nombre de usuario y la clave asignadas en el módulo 1. Cada
+agente podrá tener acceso a todas las incidencias que ha enviado y realizar un seguimiento de las mismas.
+
+Por ú
+ltimo se podrán realizar alguna ampliaciones a esto módulo, como:
+
+* Crear una interfaz conversacional mediante un chat-bot que preguntará información sobre la incidencia al usuario.
+* Desarrollar un sistema de notificaciones de incidencias para los operarios.
 
 <a name="InciDashboard"></a>
 ### InciDashboard
@@ -208,7 +237,9 @@ En este caso los stakeholders (personas interesadas) son:
 3. Ciudadanos
 4. Servicio de gestión ciudadana
 5. Profesores de la asignatura
-6. Personal de gestión de incidencias
+6. Operarios
+7. Gestores del sistema
+
 
 
 Así pues, la lista de stakeholders queda:
@@ -220,7 +251,8 @@ Así pues, la lista de stakeholders queda:
 | ST-03 | Agentes | Comprobaciones de los datos | 
 | ST-04 | Servicio de gestión ciudadana | Ambos | 
 | ST-05 | Profesores de la asignatura | Ambos |
-| ST-06 | Personal de gestión de incidencias | Visualización y gestión de las incidencias |
+| ST-06 | Operarios |  Incidence Dashboard |
+| ST-07 | Gestores del sistema | Incidence Dashboard |
 
 > Tabla 1. Lista de Stakeholders e intereses
 
@@ -274,12 +306,23 @@ Entre sus objetivos están:
 *	Mostrar a los estudiantes un ejemplo de documentación de arquitectura.
 
 
-<a name="Gestion"></a>
-### Personal de gestión de incidencias
+<a name="Operarios"></a>
+### Operarios
 
-Está formado por un conjunto de operarios que podrán usar el sistema para visualizar y gestionar las incidencias proporcionadas por los agentes del sistema, ya sea personas, sensores o entidades.
-*	Disponer de información sobre la incidencia enviada por el agente tan pronto como sea posible.
-*	Utilizar tecnologías fáciles de usar e interoperables con otros sistemas.
+Son los usuarios que van a interaccionar con el cuadro de mandos.
+Entre sus objetivos están:
+
+* Tomar las decisiones adecuadas cuando haya algun valor de una propiedad peligroso.
+* Cambiar el estado de las incidencias según se vayan procesando.
+
+<a name="Gestores"></a>
+### Gestores del sistema
+
+Son los que configuran el comportamiento del sistema de forma intereactiva.
+Entre sus objetivos están:
+
+* Asignar el tipo de incidendias a cada grupo de operarios.
+* Configurar los permisos de los diferentes operarios para asignar o gestionar incidencias.
 
 <a name="Calidad"></a>
 ## Atributos de calidad
@@ -287,7 +330,7 @@ Está formado por un conjunto de operarios que podrán usar el sistema para visu
 Para el sistema se han identificado los siguientes atributos de calidad:
 * Disponibilidad
   * Disponibilidad del sistema para consultar datos 24x7.
-  * Monitorización continua por parte del sistema, de ciertos valores, tales como incidencias generadas por sensores, así como de incidencias que estén siendo generadas por las personas o entidades
+  * Disponibilidad del sistema para monotorizar incidencias 24x7.
 * Modificabilidad
   * Facilidad de cambio de diversas partes de la aplicación: Cambiar el parser de entrada de listas de agentes para ficheros con nuevos campos o incluso otro tipo de ficheros.
   * Facilidad de cambio de diversas partes de la aplicación: Añadir nueva información al fichero de log
@@ -299,6 +342,8 @@ Para el sistema se han identificado los siguientes atributos de calidad:
   * La consulta de información de un usuario por el servicio web debe ser rápida
 * Seguridad
   * Garantizar la confidencialidad de los datos.
+  * Cada agente verá solo sus incidencias.
+  * Cada agente podrá seguir sus incidencias.
   * Si las incidencias tienen valores peligrosos, el sistema notificará a los operarios.
 * Testabilidad
   * Debe ser posible chequear automáticamente que los datos del fichero se cargan adecuadamente
@@ -307,38 +352,48 @@ Para el sistema se han identificado los siguientes atributos de calidad:
   * El sistema de carga de datos debe poder ser usado por usuarios administradores de sistema familiarizados con herramientas tipo Unix.
   * El personal de gestión de incidencias podrá visualizar y gestionar las incidencias del sistema.
   * Los operarios seran capaces de controlar sus incidencias creadas, como cambiar su estado, según se hayan procesado o no.
+ * (OPCIONAL) Habrá un chat-bot que ayude a las personas o entidades a rellenar la incidencia.
+ * (OPCIONAL) Sistema de notificaciones de incidendias que las enviará a los operarios que se asignen.
 * Interoperabilidad
   * El presente sistema será usado por el Sistema de Gestión de Usuarios, el cual delegará en el sistema actual la gestión de agentes. El subsistema Loader deberá ser utilizado por un proceso automático para consultar el estado de los usuarios que quieran publicar incidencias.
 * Simplicidad
   * Los cuatro sub-sistemas deberán ser simples y fáciles de desarrollar
 * Desplegabilidad
   * El sistema debe ser fácilmente desplegable, especialmente en un servidor en la nube.
+* Confiabilidad
+  * El usuario y la clave tienen que ser correctos para que la incidencia sea valida.
 
 <a name="ListaCalidad"></a>
 ### Lista de atributos de calidad
 
 | Codigo | Descripción | Tipo de atributo | Módulo afectado |
 |--|--|--|--|
-| AT001 | Disponibilidad del sistema para consultar datos 24x7 | Disponibilidad | Agents |
-| AT002 | Facilidad de cambio de diversas partes de la aplicación: Cambiar el parser de entrada de listas de ciudadanos. | Modificabilidad | Loader |
-| AT003 | Facilidad de cambio de diversas partes de la aplicación: Añadir nueva información al fichero de log | Modificabilidad | Loader |
-| AT004 | Facilidad para modificar partes de la aplicación: Añadir otros formatos de salida o de entrada | Modificabilidad | Loader |
-| AT005 | Facilidad de cambio de diversas partes de la aplicación: Permitir el cambio de contraseña, y como opcional, permitir el cambio de email, nombre y localización. Permitir cambiar los campos JSON de entrada/salida | Modificabilidad | Agents |
-| AT006 | Facilidad para cambiar partes de la aplicación: procesar y devolver información en otros formatos mediante negociación de contenido. | Modificabilidad | Agents |
-| AT007 | El rendimiento del proceso de carga de datos de los ficheros es razonable (no demasiado lento, pero tampoco crítico) | Rendimiento | Loader |
-| AT008 | El sistema debe garantizar la confidencialidad de los datos de los usuarios | Seguridad | Loader y Agents |
-| AT009 | Debe ser posible chequear que el servicio web se comporta adecuadamente | Testabilidad | Agents |
-| AT010 | Debe ser posible chequear el comportamiento del sistema de carga de datos  | Testabilidad | Loader |
-| AT011 | El sistema debe poder ser usado por administradores de sistemas familiarizados con herramientas tipo Unix | Usabilidad | Loader |
-| AT012 | El servicio Web debe poder ser utilizado por procesos automáticos que consulten el estado de un usuario | Interoperabilidad | Agents |
-| AT013 | El sistema debe ser sencillo y fácil de implementar | Simplicidad | Loader y Agents |
-| AT014 | El sistema debe ser fácilmente desplegable | Desplegabilidad | Loader y Agents |
-| AT015 | Personal de gestión de incidencias podrá visualizar y gestionar las incidencias del sistema | Usabilidad | InciDashBoard |
-| AT016 | Los operarios seran capaces  de controlar sus incidencias creadas, como cambiar su estado, según se hayan procesado o no | Usabilidad | InciDashBoard |
-| AT017 | Si las incidencias tienen valores peligrosos, el sistema notificará a los operarios | Seguridad| InciDashBoard |
-| AT018 | Monitorización continua por parte del sistema, de ciertos valores, tales como incidencias generadas por sensores, así como de incidencias que estén siendo generadas por las personas o entidades | Disponibilidad| InciDashBoard |
-| AT019 | Ofrecer diferentes visualizaciones tanto gráficas como estadísticas de las incidencias (Opcional) | Disponibilidad | InciDashBoard |
-| AT020 | El sistema tendrá un módulo de administracion para que el personal administrativo pueda configurar el comportamiento del sistema de forma interactiva (Opcional) | Usabilidad | IncDashBoard
+| [AT001](#AT001) <a name="AT001"></a> | Disponibilidad del sistema para consultar datos 24x7 | Disponibilidad | Agents |
+| [AT002](#AT002) <a name="AT002"></a>| Facilidad de cambio de diversas partes de la aplicación: Cambiar el parser de entrada de listas de ciudadanos. | Modificabilidad | Loader |
+| [AT003](#AT003) <a name="AT003"></a>| Facilidad de cambio de diversas partes de la aplicación: Añadir nueva información al fichero de log | Modificabilidad | Loader |
+| [AT004](#AT004) <a name="AT004"></a>| Facilidad para modificar partes de la aplicación: Añadir otros formatos de salida o de entrada | Modificabilidad | Loader |
+| [AT005](#AT005) <a name="AT005"></a>| Facilidad de cambio de diversas partes de la aplicación: Permitir el cambio de contraseña, y como opcional, permitir el cambio de email, nombre y localización. Permitir cambiar los campos JSON de entrada/salida | Modificabilidad | Agents |
+| [AT006](#AT006) <a name="AT006"></a>| Facilidad para cambiar partes de la aplicación: procesar y devolver información en otros formatos mediante negociación de contenido. | Modificabilidad | Agents |
+| [AT007](#AT007) <a name="AT007"></a>| El rendimiento del proceso de carga de datos de los ficheros es razonable (no demasiado lento, pero tampoco crítico) | Rendimiento | Loader |
+| [AT008](#AT008) <a name="AT008"></a>| El sistema debe garantizar la confidencialidad de los datos de los usuarios | Seguridad | Loader y Agents |
+| [AT009](#AT009) <a name="AT009"></a>| Debe ser posible chequear que el servicio web se comporta adecuadamente | Testabilidad | Agents |
+| [AT010](#AT010) <a name="AT010"></a>| Debe ser posible chequear el comportamiento del sistema de carga de datos  | Testabilidad | Loader |
+| [AT011](#AT011) <a name="AT011"></a>| El sistema debe poder ser usado por administradores de sistemas familiarizados con herramientas tipo Unix | Usabilidad | Loader |
+| [AT012](#AT012) <a name="AT012"></a>| El servicio Web debe poder ser utilizado por procesos automáticos que consulten el estado de un usuario | Interoperabilidad | Agents |
+| [AT013](#AT013) <a name="AT013"></a>| El sistema debe ser sencillo y fácil de implementar | Simplicidad | Loader y Agents |
+| [AT014](#AT014) <a name="AT014"></a>| El sistema debe ser fácilmente desplegable | Desplegabilidad | Loader y Agents |
+| [AT015](#AT015) <a name="AT015"></a>| Disponibilidad del sistema para recibir incidencias 24x7 | Disponibilidad | InciManager |
+| [AT016](#AT016) <a name="AT016"></a>| Usuario y clave correcto para validar incidencia | Confiabilidad | InciManager e InciDashboard |
+| [AT017](#AT017) <a name="AT017"></a>| Cada agente verá solo sus incidencias | Seguridad | InciManager |
+| [AT018](#AT018) <a name="AT018"></a>| Cada agente solo seguirá sus incidencias | Seguridad | InciManager |
+| [AT019](#AT019) <a name="AT019"></a>| Chat-bot para rellenar incidencias | Usabilidad | InciManager |
+| [AT020](#AT020) <a name="AT020"></a>| Sistema de notificaciones a operarios con incidencia asignada | Usabilidad | InciManager e InciDashboard |
+| [AT021](#AT021) <a name="AT021"></a>| Personal de gestión de incidencias podrá visualizar y gestionar las incidencias del sistema | Usabilidad | InciDashBoard |
+| [AT022](#AT022) <a name="AT022"></a>| Los operarios seran capaces  de controlar sus incidencias creadas, como cambiar su estado, según se hayan procesado o no | Usabilidad | InciDashBoard |
+| [AT023](#AT023) <a name="AT023"></a>| Si las incidencias tienen valores peligrosos, el sistema notificará a los operarios | Seguridad| InciDashBoard |
+| [AT024](#AT024) <a name="AT024"></a>| Monitorización continua por parte del sistema, de ciertos valores, tales como incidencias generadas por sensores, así como de incidencias que estén siendo generadas por las personas o entidades | Disponibilidad| InciDashBoard |
+| [AT025](#AT025) <a name="AT025"></a>| Ofrecer diferentes visualizaciones tanto gráficas como estadísticas de las incidencias (Opcional) | Disponibilidad | InciDashBoard |
+| [AT026](#AT026) <a name="AT026"></a>| El sistema tendrá un módulo de administracion para que el personal administrativo pueda configurar el comportamiento del sistema de forma interactiva (Opcional) | Usabilidad | IncDashBoard
 
 
 <a name="CalidadInteresados"></a>
