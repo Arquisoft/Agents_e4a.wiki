@@ -395,7 +395,7 @@ Para realizar esta aplicación existen las siguientes restricciones:
 | Codigo | Restricción | Motivación |
 |--|--|--|
 | OC001 | Cada sub-sistema será implementado por un equipo pequeño de estudiantes.  | El tamaño de los equipos será de unos 4 ó 5 estudiantes con el fin de que los estudiantes puedan aprender a desarrollar software de forma colaborativa mediante un proyecto simple. |
-| OC002 | La estructura de la base de datos será la misma para los 2 sub-sistemas | El pegamento entre los 2 sub-sistemas es la base de datos, cuya estructura debe ser acordada por los 2 equipos.  |
+| OC002 | La estructura de la base de datos será la misma para los 4 sub-sistemas | El pegamento entre los 2 sub-sistemas es la base de datos, cuya estructura debe ser acordada por los 2 equipos.  |
 | OC003 | El código fuente será gestionado mediante el sistema control de versiones Git en un repositorio público en github | Los sistemas de control de versiones son utilizados por la mayoría de las empresas de desarrollo de software. Github ofrece un software de gestión de proyectos muy potente   |
 
 <a name="AmbitoSistemaContexto"></a>
@@ -775,9 +775,9 @@ Las decisiones que han llevado a este diseño son:
 El módulo InciManager envia las incidencias con la interfaz SendIncident a el módulo InciDashboard  a través de Apache
 Kafka, el cual las procesa mediante la interfaz GetIncidentInfo y maneja sus datos usando GetIncident. 
 
-Tras comprobar la información recibida por la incidencia con CheckIncident, el sistema enviara una notificación mediante WarningIncident a los operarios del sistema en caso de que alguno de los valores de sus propiedades sea peligrosa.
+Tras comprobar la información recibida por la incidencia con CheckIncident, el sistema enviará una notificación mediante WarningIncident a los operarios del sistema en caso de que alguno de los valores de sus propiedades sea peligrosa.
 
-Esta información sera monotorizada mediante la interfaz IncidentManage y se podrán visualizar mediante la interfaz ShowIncident.
+Esta información será monotorizada mediante la interfaz IncidentManage y se podrá visualizar mediante la interfaz ShowIncident.
 
 #### Interfaces/Puertos
 
