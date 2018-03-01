@@ -788,7 +788,7 @@ Esta información será mostrada y monotorizada mediante la interfaz WebService 
 
 | Interface | Tipo | Tecnología | Propiedades |
 |--|--|--|--|
-| WebService | Interface |  | Monotoriza continuamente de los datos mas relevantes de los sensores asi como los de las incidencias generadas por personas o entidades. |
+| WebService | Interface | Servicio Web | Monotoriza continuamente de los datos mas relevantes de los sensores asi como los de las incidencias generadas por personas o entidades. |
 | WarningIncidence | Interface |  | Envía un aviso a los operarios del sistema notificando del valor peligroso de la incidencia. |
 | IncidenceManage | Interface |  | Permite a los operarios gestionar las incidencias asignadas, cambiando el estado de la misma. |
 
@@ -797,7 +797,7 @@ Esta información será mostrada y monotorizada mediante la interfaz WebService 
 
 | Interface | Tipo | Tecnología | Propiedades |
 |--|--|--|--|
-| GetIncidence | Interface  | Recibe las incidencia del sistema y se la comunica al cuadro de mandos. |
+| GetIncidence | Interface  |  | Recibe las incidencia del sistema y se la comunica al cuadro de mandos. |
 
 #### Comportamiento
 
