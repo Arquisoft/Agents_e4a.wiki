@@ -352,8 +352,8 @@ Para el sistema se han identificado los siguientes atributos de calidad:
   * El sistema de carga de datos debe poder ser usado por usuarios administradores de sistema familiarizados con herramientas tipo Unix.
   * El personal de gestión de incidencias podrá visualizar y gestionar las incidencias del sistema.
   * Los operarios seran capaces de controlar sus incidencias creadas, como cambiar su estado, según se hayan procesado o no.
- * (OPCIONAL) Habrá un chat-bot que ayude a las personas o entidades a rellenar la incidencia.
- * (OPCIONAL) Sistema de notificaciones de incidendias que las enviará a los operarios que se asignen.
+  * (OPCIONAL) Habrá un chat-bot que ayude a las personas o entidades a rellenar la incidencia.
+  * (OPCIONAL) Sistema de notificaciones de incidendias que las enviará a los operarios que se asignen.
 * Interoperabilidad
   * El presente sistema será usado por el Sistema de Gestión de Usuarios, el cual delegará en el sistema actual la gestión de agentes. El subsistema Loader deberá ser utilizado por un proceso automático para consultar el estado de los usuarios que quieran publicar incidencias.
 * Simplicidad
