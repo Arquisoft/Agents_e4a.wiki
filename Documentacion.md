@@ -820,8 +820,8 @@ Adaptará la información de la incidencia enviada por el sistema utilizando Apa
 | Escenario | Atributos de calidad | Justificación |
 |--|--|--|
 | 15 | AT015| El uso de un servicio web REST nos permitirá mostrar y gestionar las incidencias del sistema de una manera clara y precisa. |
-| 16 | AT016 |   |
+| 16 | AT016 | Mediante elementos Web ofreceremos a los operarios la posibilidad de controlar y cambiar el estado de sus incidencias con un sistema sencillo y práctico. |
 | 17 | AT017| La utilización de un sistema de mensajería nos permitirá notificar a los operarios mediante una señal de aviso que les sera enviada en caso de alguno de los valores de una incidencia sea peligroso. |
 | 18 | AT018| Mediante la utilización de Apache Kafka podemos mantener un flujo constante de mensajes con la información de las incidencias poder mantener así el sistema motorizado en todo momento. |
-| 19 | AT019 |   |
-| 20 | AT020 |   |
+| 19 | AT019 | Al usar HTML como sistema para visualizar los datos de las incidencias podemos generar gráficas con los datos requeridos de una manera sencilla y adaptable. |
+| 20 | AT020 | El crear un nuevo módulo proporciona al personal administrativo el poder configurar el comportamiento del sistema de una manera fácil, eficiente y adaptada para este tipo de usuario. |
