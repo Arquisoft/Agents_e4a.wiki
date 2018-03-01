@@ -797,14 +797,14 @@ Esta información será mostrada y monotorizada mediante la interfaz WebService 
 
 | Interface | Tipo | Tecnología | Propiedades |
 |--|--|--|--|
-| GetIncident | Interface  | Recibe las incidencia del sistema y se la comunica al cuadro de mandos. |
+| GetIncidence | Interface  | Recibe las incidencia del sistema y se la comunica al cuadro de mandos. |
 
 #### Comportamiento
 
 ##### InciDashboard
 
 Recibe las incidencias del KafkaAdapter y se encarga de gestionarlas.
-Implementa la interfaz WebService, que mediante tecnología Backed y Fronted, se encarga de la visualización en la web, de la monotorización y visualización de los datos de las incidencias, así como de su geolocalización mediante el consumo de servicios web.
+Implementa la interfaz WebService, que se encarga de la visualización en la web, de la monotorización y visualización de los datos de las incidencias, así como de su geolocalización mediante el consumo de servicios web.
 Se implementa también la interfaz WarningIncident, en la que se mandará un aviso a los operarios de manera interna en el sistema, de que la incidencia asignada contiene valores peligrosos.
 Por último, la interfaz IncidentManage permite a los operarios cambiar el estado de la incidencia asignada, que tendrá que cambiar en consecuencia en la base de datos.
 
