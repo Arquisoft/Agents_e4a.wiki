@@ -178,11 +178,11 @@ El cuadro de mandos está pensado para que sea utilizado por el personal de gest
 Este módulo recibirá las incidencias suministradas por el módulo 3 (InciManagement) a través de Apache Kafka.
 Ciertos agentes, como los sensores, estarán enviando continuamente incidencias, con los valores de ciertas propiedades. El cuadro de mandos se configurará indicando qué valores pueden permitirse en ciertas propiedades y cómo clasificar los valores de otras propiedades.
 
-En caso de que los valores de ciertas propiedades sean peligrosos, el sistema notificará a los operarios del sistema para que tomen las acciones correspondientes.
+En caso de que los valores de ciertas propiedades sean peligrosos, el sistema enviará un aviso a los operarios para que comprueben dichos valores.
 
 El sistema ofrecerá una monitorización continua de la evolución de los valores de las propiedades más representativas de los sensores, así como de las incidencias que estén siendo generadas por las personas o entidades. También se ofrecerá la posibilidad de visualizar las incidencias geolocalizadas en un mapa, así como los valores actuales, los estados y los históricos de algunas (por ejemplo, de la temperatura).
 
-El sistema ofrecerá información a los operarios sobre las incidencias que tienen asignadas y les permitirá controlar dichas incidencias, cambiando el estado de las incidencias según se hayan procesado o no.
+El sistema ofrecerá información a los operarios sobre las incidencias que tienen asignadas y les permitirá controlar dichas incidencias, cambiando el estado de las mismas según se hayan procesado o no.
 
 Se podrán añadir las siguientes ampliaciones:
 
@@ -257,7 +257,7 @@ Entre sus objetivos están:
 *	Ser capaz de actualizar otros campos de los usuarios.(Opcional)
 
 <a name="Servicios"></a>
-### Servicios de gestión ciudadana
+### Servicio de gestión ciudadana
 
 Está formado por los diferentes organismos públicos que podrán usar el sistema para subsanar las incidencias presentadas por los distintos agentes.
 *	Disponer de información sobre lo que ocurre en el portal tan pronto como sea posible.
@@ -299,7 +299,7 @@ Para el sistema se han identificado los siguientes atributos de calidad:
   * La consulta de información de un usuario por el servicio web debe ser rápida
 * Seguridad
   * Garantizar la confidencialidad de los datos.
-  * Si las incidencias tienen valores peligrosos, el sistema notificara a los operarios.
+  * Si las incidencias tienen valores peligrosos, el sistema notificará a los operarios.
 * Testabilidad
   * Debe ser posible chequear automáticamente que los datos del fichero se cargan adecuadamente
   * Debe ser posible chequear que el servicio Web se comporta de forma adecuada
@@ -310,7 +310,7 @@ Para el sistema se han identificado los siguientes atributos de calidad:
 * Interoperabilidad
   * El presente sistema será usado por el Sistema de Gestión de Usuarios, el cual delegará en el sistema actual la gestión de agentes. El subsistema Loader deberá ser utilizado por un proceso automático para consultar el estado de los usuarios que quieran publicar incidencias.
 * Simplicidad
-  * Los dos sub-sistemas deberán ser simples y fáciles de desarrollar
+  * Los cuatro sub-sistemas deberán ser simples y fáciles de desarrollar
 * Desplegabilidad
   * El sistema debe ser fácilmente desplegable, especialmente en un servidor en la nube.
 
@@ -335,7 +335,7 @@ Para el sistema se han identificado los siguientes atributos de calidad:
 | AT014 | El sistema debe ser fácilmente desplegable | Desplegabilidad | Loader y Agents |
 | AT015 | Personal de gestión de incidencias podrá visualizar y gestionar las incidencias del sistema | Usabilidad | InciDashBoard |
 | AT016 | Los operarios seran capaces  de controlar sus incidencias creadas, como cambiar su estado, según se hayan procesado o no | Usabilidad | InciDashBoard |
-| AT017 | Si las incidencias tienen valores peligrosos, el sistema notificara a los operarios | Seguridad| InciDashBoard |
+| AT017 | Si las incidencias tienen valores peligrosos, el sistema notificará a los operarios | Seguridad| InciDashBoard |
 | AT018 | Monitorización continua por parte del sistema, de ciertos valores, tales como incidencias generadas por sensores, así como de incidencias que estén siendo generadas por las personas o entidades | Disponibilidad| InciDashBoard |
 | AT019 | Ofrecer diferentes visualizaciones tanto gráficas como estadísticas de las incidencias (Opcional) | Disponibilidad | InciDashBoard |
 | AT020 | El sistema tendrá un módulo de administracion para que el personal administrativo pueda configurar el comportamiento del sistema de forma interactiva (Opcional) | Usabilidad | IncDashBoard
@@ -386,7 +386,7 @@ Para realizar esta aplicación existen las siguientes restricciones:
 | TC005 | El formato de salida de los emails personalizadas será texto plano | Con el fin de facilitar la implementación se propone generar cartas personalizadas mediante texto plano. El equipo de desarrollo puede opcionalmente implementar otros formatos  |
 | TC006 | Pruebas automáticas y desarrollo basado en pruebas | Las pruebas deberán ser ejecutables automáticamente. Se propone un desarrollo basado en pruebas así como la utilización de técnicas de integración continua |
 | TC007 | El servicio Web se implementará mediante el framework Spring Boot | El framework Spring Boot se basa en Spring, que es un framework Java muy popular en la industria. Existen muchos ejemplos y material de ayuda para facilitar el aprendizaje por parte de los estudiantes |
-| TC008 | InciDashBoard recibirá las incidencias de InciManagement a traves de Apache Kafka | Apache Kafka es una plataforma de streaming distribuida, para publicar y suscribirse a streams de eventos, almacenarlos de una manera tolerante a fallos y capaz de procesarlos segun vayan ocurriendo |
+| TC008 | InciDashBoard recibirá las incidencias de InciManager a traves de Apache Kafka | Apache Kafka es una plataforma de streaming distribuida, para publicar y suscribirse a streams de eventos, almacenarlos de una manera tolerante a fallos y capaz de procesarlos segun vayan ocurriendo |
 
 <a name="RestriccionesOrganizativas"></a>
 ### Restricciones organizativas
@@ -772,7 +772,7 @@ Las decisiones que han llevado a este diseño son:
 <a name="RelacionesInciDashboard"></a>
 #### Relaciones
 
-El módulo InciManagement envia las incidencias con la interfaz SendIncident a el módulo InciDashboard  a través de Apache
+El módulo InciManager envia las incidencias con la interfaz SendIncident a el módulo InciDashboard  a través de Apache
 Kafka, el cual las procesa mediante la interfaz GetIncidentInfo y maneja sus datos usando GetIncident. 
 
 Tras comprobar la información recibida por la incidencia con CheckIncident, el sistema enviara una notificación mediante WarningIncident a los operarios del sistema en caso de que alguno de los valores de sus propiedades sea peligrosa.
