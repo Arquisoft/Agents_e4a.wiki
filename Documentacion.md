@@ -778,7 +778,7 @@ Las decisiones que han llevado a este diseño son:
 
 El componente KafkaAdapter recibe la información de las incidencias enviadas por el resto del sistema, utilizando Apache Kafka y se comunica con el componente InciDashboard, notificándole estas incidencias.
 
-Tras comprobar la información recibida de la incidencia, el componente InciDashboard enviará una notificación mediante WarningIncident a los operarios del sistema en caso de que alguno de los valores de sus propiedades sea peligrosa. También utiliza la interfaz IncidentManage para que los operarios puedan cambiar el estado de la incidencia.
+Tras comprobar la información recibida de la incidencia, el componente InciDashboard enviará una notificación mediante WarningIncidence a los operarios del sistema en caso de que alguno de los valores de sus propiedades sea peligrosa. También utiliza la interfaz IncidenceManage para que los operarios puedan cambiar el estado de la incidencia.
 
 Esta información será mostrada y monotorizada mediante la interfaz WebService y se podrá visualizar en la web.
 
@@ -789,15 +789,15 @@ Esta información será mostrada y monotorizada mediante la interfaz WebService 
 | Interface | Tipo | Tecnología | Propiedades |
 |--|--|--|--|
 | WebService | Interface |  | Monotoriza continuamente de los datos mas relevantes de los sensores asi como los de las incidencias generadas por personas o entidades. |
-| WarningIncident | Interface |  | Envía un aviso a los operarios del sistema notificando del valor peligroso de la incidencia. |
-| IncidentManage | Interface |  | Permite a los operarios gestionar las incidencias asignadas, cambiando el estado de la misma. |
+| WarningIncidence | Interface |  | Envía un aviso a los operarios del sistema notificando del valor peligroso de la incidencia. |
+| IncidenceManage | Interface |  | Permite a los operarios gestionar las incidencias asignadas, cambiando el estado de la misma. |
 
 
 ##### KafkaAdapter
 
 | Interface | Tipo | Tecnología | Propiedades |
 |--|--|--|--|
-| GetIncident | Interface  | Recibe las incidencia del sistema y se la comunica al cuadro de mandos. |
+| GetIncidence | Interface  | Recibe las incidencia del sistema y se la comunica al cuadro de mandos. |
 
 #### Comportamiento
 
@@ -805,8 +805,8 @@ Esta información será mostrada y monotorizada mediante la interfaz WebService 
 
 Recibe las incidencias del KafkaAdapter y se encarga de gestionarlas.
 Implementa la interfaz WebService, que mediante tecnología Backed y Fronted, se encarga de la visualización en la web, de la monotorización y visualización de los datos de las incidencias, así como de su geolocalización mediante el consumo de servicios web.
-Se implementa también la interfaz WarningIncident, en la que se mandará un aviso a los operarios de manera interna en el sistema, de que la incidencia asignada contiene valores peligrosos.
-Por último, la interfaz IncidentManage permite a los operarios cambiar el estado de la incidencia asignada, que tendrá que cambiar en consecuencia en la base de datos.
+Se implementa también la interfaz WarningIncidence, en la que se mandará un aviso a los operarios de manera interna en el sistema, de que la incidencia asignada contiene valores peligrosos.
+Por último, la interfaz IncidenceManage permite a los operarios cambiar el estado de la incidencia asignada, que tendrá que cambiar en consecuencia en la base de datos.
 
 ##### KafkaAdapter
 
