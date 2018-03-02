@@ -537,24 +537,23 @@ En los próximos párrafos se describirán algunas de las vistas identificadas y
 
 | Vista | Stakeholders | Atributos de calidad | Escenarios |
 | --- | --- | --- | --- |
-| Context | ST-01, ST-02, ST-03, ST-04, ST-05 | AT011, AT013 | 11, 13 |
-| Loader | ST-01, ST-02, ST-04, ST-05 | AT002, AT003, AT004, AT007, AT008 y AT010, AT011, AT013 | 2, 3, 4, 7, 8, 10, 11, 13 |
-| Agents | ST-01, ST-03, ST-04, ST-05 | AT001, AT005, AT006, AT008, AT009, AT012, AT013 | 1, 5, 6, 8, 9, 12, 13 |
-| InciManager | | | |
-| InciDashBoard | ST-01, ST-04, ST-05, ST06 | AT015, AT016, AT017, AT018, AT019, AT020 | 15, 16, 17, 18, 19, 20 |
+| Context | ST-01, ST-02, ST-03, ST-04, ST-05 | [AT011](#AT011), [AT013](#AT013) | [11](#E11), [13](#E13) |
+| Loader | ST-01, ST-02, ST-04, ST-05 | [AT002](#AT002), [AT003](#AT003), [AT004](#AT004), [AT007](#AT007), [AT008](#AT008) y [AT010](#AT010), [AT011](#AT011), [AT013](#AT013) | [2](#E2), [3](#E3), [4](#E4), [7](#E7), [8](#E8), [10](#E10), [11](#E11), [13](#E13) |
+| Agents | ST-01, ST-03, ST-04, ST-05 | [AT001](#AT001), [AT005](#AT005), [AT006](#AT006), [AT008](#AT008), [AT009](#AT009), [AT012](#AT012), [AT013](#AT013) | [1](#E1), [5](#E5), [6](#E6), [8](#E8), [9](#E9), [12](#E12), [13](#E13) |
+
 
 En los catálogos y en las vistas se han definido tanto los elementos obligatorios como opcionales (voluntarios). Es responsabilidad de cada equipo eliminar los que no vaya a implementar.
 
 <a name="Contexto"></a>
 ### Contexto
 
-La vista de sistema describe los dos subsistemas en interacción, así como sus interfaces.
+La vista de sistema describe los cuatro subsistemas en interacción, así como sus interfaces.
 
 <a name="PresentacionPrincipal"></a>
 #### Presentación Principal
 
 
-En este caso como los dos subsistemas no interaccionan más que a través de la base de datos, se carece de una vista del sistema adecuada.
+Vease [Ambito del sitema y contexto](#AmbitoSistemaContexto)
 
 
 <a name="CatalogoElementos"></a>
@@ -568,16 +567,19 @@ En este caso como los dos subsistemas no interaccionan más que a través de la 
 | Loader | Se encarga de la introducción de las listas de agentes en el sistema. Lee un fichero con los datos de los agentes. Crea las claves. Añade los emails para los agentes dados de alta. |
 | Agents | Es el módulo usado por los agentes para comprobar que han sido dados de alta y opcionalmente para hacer el cambio de clave u otros datos. |
 | DataBase | Este módulo encapsula los accesos a la base de datos. |
-| InciManager| |
-| InciDashBoard | Este módulo es usado por el personal de gestión de incidencias, para poder visualizar y gestionar las incidencias y opcionalmente configurar el comportamiento de forma interactiva o ofrecer diferentes visualizaciones ( gráficas o estadísticas) de las incidencias
+| InciManager | Este módulo se encarga de la recepción de incidencias así como de su validación |
+| InciDashboard | Este módulo se encarga de mostrar información acerca de las incidencias y permitir configurar la aplicación desde un servicio Web |
 
 ####	Relaciones
-Los datos de los ciudadanos se introducen en el sistema a través de la interface ReadList del módulo CitizensLoader. Para cada usuario, se crea una clave y se emite un email con todos los datos del usuario.
+Los datos de los agentes se introducen en el sistema a través de la interface ReadList del módulo Loader. Para cada agente, se crea una clave y se emite un email con todos los datos del agente.
 
 Posteriormente se envían a la base de datos a través de la interfaz UpdateDB del módulo DataBase.
 El módulo Agents permite al usuario entrar en sesión a través del servicio web GetAgent para comprobar sus datos. Para ello, Agents pide los datos al módulo DataBase a través de la interfaz GetAgent.
 
+Una vez que los agentes estén dados de alta en la aplicación y validados, podrán comenzar a enviar incidencias. Estas serán recibidas por el módulo InciManager, que las procesará y las verificará, usando para ello el módulo Agents. Una vez que las incidencias estén validadas, pasarán a enviarse al módulo InciDashboard, para su presentación y si fuese necesario su modificación.
+
 Opcionalmente se puede implementar la interface ChangeInfo que permite al usuario cambiar otros datos,además de la contraseña, para este fin, el módulo Agents solicita al módulo DataBase el cambio de clave a través de la clase UpdateInfo.
+
 
 #### Interfaces / Puertos
 
@@ -597,6 +599,12 @@ Opcionalmente se puede implementar la interface ChangeInfo que permite al usuari
 | GetAgent | Interface | Invocación a Método | Devuelve los datos de un agente. |
 | UpdateDB | Interface | Invocación a Método | Inserta en la base de datos los datos de un agente, incluida su contraseña |
 | UpdateInfo | Interface | Invocación a Método | Actualiza la clave del usuario en la base de datos. |
+#### InciManager
+| Interfaz | Tipo | Tecnología | Propiedades |
+|--|--|--|--|
+| NotifyIncidence | Interface | Servicio Web | Permite notificar una incidencia |
+
+CCCCOOOOOOMMMMMMPPPPPPPPLLLLLLLEEEEEETTTTTAAAAAAAARRRRRRRRR
 
 #### Comportamiento
 
