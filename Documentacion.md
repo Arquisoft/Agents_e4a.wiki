@@ -5,7 +5,7 @@
 1.  [Introducción y Objetivos](#IntroduccionObjetivos)
 2.  [Requisitos](#Requisitos)
     1.  [Loader](#Loader)
-    2.  [Agents](#Agent)
+    2.1.  [Agents](#Agent)
     3.  [InciManager](#InciManager)
     4.  [InciDashboard](#InciDashboard)
 3.  [Metodología usada](#Metodologia)
