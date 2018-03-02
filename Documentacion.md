@@ -448,6 +448,8 @@ Para realizar esta aplicación existen las siguientes restricciones:
 | TC006 | Pruebas automáticas y desarrollo basado en pruebas | Las pruebas deberán ser ejecutables automáticamente. Se propone un desarrollo basado en pruebas así como la utilización de técnicas de integración continua |
 | TC007 | El servicio Web se implementará mediante el framework Spring Boot | El framework Spring Boot se basa en Spring, que es un framework Java muy popular en la industria. Existen muchos ejemplos y material de ayuda para facilitar el aprendizaje por parte de los estudiantes |
 | TC008 | InciDashBoard recibirá las incidencias de InciManager a traves de Apache Kafka | Apache Kafka es una plataforma de streaming distribuida, para publicar y suscribirse a streams de eventos, almacenarlos de una manera tolerante a fallos y capaz de procesarlos segun vayan ocurriendo |
+| TC009 | Incidence Manager enviará las incidencias a Incidence Dashboard mediante Apache Kafka  | Apache Kafka es una plataforma distribuida de Streaming utilizada para construir plataformas de procesamiento en tiempo real y que permite publicar y suscribirse a flujos de información, guardar flujos de información en un modo tolerante a fallos y procesar los flujos de información en tiempo real |
+| TC010  | El formato en el que se enviarán las incidencias será JSON  | JavaScript Object Notation (JSON) es un formato basado en texto estándar para representar datos estructurados en la sintaxis de objetos de JavaScript.  |
 
 <a name="RestriccionesOrganizativas"></a>
 ### Restricciones organizativas
@@ -463,17 +465,18 @@ Para realizar esta aplicación existen las siguientes restricciones:
 ## Ámbito del sistema y contexto
 
 Para describir la solución se utilizarán diagramas contextuales y texto.
-La aplicación está partida en dos procesos:
+La aplicación está partida en cuatroprocesos:
 
 * [Loader](#Loader): Este módulo se encarga de cargar los datos de los agentes que podrán enviar incidencias al sistema.
 * [Agents](#Agents): Este módulo consiste en un servicio Web REST que permitirá consultar y obtener información de los agentes que participan en el sistema.
-* [inciDashBoard](#inciDashBoard) : Este módulo se encarga de tramitar las incidencias que serán enviadas por los agentes. El módulo se comunicará con el módulo 2 (Agents) para chequear que los agentes están dados de alta en el sistema
-y tienen permisos para enviar incidencias
+* [inciDashBoard](#inciDashBoard) : Este módulo se encargará de tramitar las incidencias que serán enviadas por los agentes. El módulo se comunicará con el módulo 2 (Agents) para chequear que los agentes están dados de alta en el sistema
+y tienen permisos para enviar incidencias.
+* [InciManager](#InciManager): Este módulo tramitará las incidencias enviadas por los agentes y ademas comprobará que estos están dados de alta en el sistema así como que tengan permisos para el envio de las incidencias.
 
 Los cuatro se integran usando el sistema arquitectónico de datos compartidos. En el diagrama de contexto de la Figura 1, se muestran las principales interfaces de cada sistema. El subsistema DataBase es común a los modulos Loader y Agents, por tanto, hay que acordar la tecnología, el modelo de base de datos y el modo de acceso, por otra parte el modulo InciDashboard se comunicara con el modulo InciManager y esta a su vez se comunicará con Agents.
 
 
-![Contexto de negocio del sistema](./images/DiagramaUso1.jpg)
+![Contexto de negocio del sistema](./images/ContextoNegocio.jpg
 
 > Figura 1. Contexto de negocio del sistema
 
@@ -485,7 +488,7 @@ A destacar:
 * Los procesos de Agent y de Loader son asíncronos.
 
 
-![DiagramaBPMN](./images/DiagramaFigura2.jpg)
+![DiagramaBPMN](./images/BPMN.jpg)
 
 > Figura 2. Diagrama BPMN
 
