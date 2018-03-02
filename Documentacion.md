@@ -728,10 +728,10 @@ Ver el contexto [aquí](#Contexto)
 | [10](#E10) | [AT010](#AT010) | La utilización de una aplicación batch que pueda ser ejecutada manualmente o configurada para su ejecución automatizada es una práctica común entre los administradores de sistemas  |
 | [14](#E14) | [AT014](#AT014) | Una aplicación batch independiente puede ser ejecutada directamente sin ninguna necesidad especial para su despliegue |
 
-<a name="VistaAgents"></a>
+<a name="VistasAgents"></a>
 ## Agents
 
-<a name="PresentacionAgents"></a>
+<a name="AgentsPresentacion"></a>
 ### Presentación principal
 
 
@@ -739,7 +739,7 @@ Ver el contexto [aquí](#Contexto)
 
 >Figura 5. Vista Agents
 
-<a name="CatalogoAgents"></a>
+<a name="AgentsCatalogo"></a>
 ### Catálogo de elementos
 
 | Elemento | Propiedades |
