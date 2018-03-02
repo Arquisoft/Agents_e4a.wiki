@@ -382,7 +382,7 @@ Para el sistema se han identificado los siguientes atributos de calidad:
 | [AT012](#AT012) <a name="AT012"></a>| El servicio Web debe poder ser utilizado por procesos automáticos que consulten el estado de un usuario | Interoperabilidad | Agents |
 | [AT013](#AT013) <a name="AT013"></a>| El sistema debe ser sencillo y fácil de implementar | Simplicidad | Loader y Agents |
 | [AT014](#AT014) <a name="AT014"></a>| El sistema debe ser fácilmente desplegable | Desplegabilidad | Loader y Agents |
-| [AT015](#AT015) <a name="AT015"></a>| Disponibilidad del sistema para recibir incidencias 24x7 | Disponibilidad | InciManager |
+| [AT015](#AT015) <a name="AT015"></a>| Disponibilidad del sistema para monitorizar incidencias 24x7 | Disponibilidad | InciManager |
 | [AT016](#AT016) <a name="AT016"></a>| Usuario y clave correcto para validar incidencia | Confiabilidad | InciManager e InciDashboard |
 | [AT017](#AT017) <a name="AT017"></a>| Cada agente verá solo sus incidencias | Seguridad | InciManager |
 | [AT018](#AT018) <a name="AT018"></a>| Cada agente solo seguirá sus incidencias | Seguridad | InciManager |
@@ -401,28 +401,34 @@ Para el sistema se han identificado los siguientes atributos de calidad:
 
 Los diferentes atributos de calidad son de interés para alguno de los stakeholders. La siguiente tabla muestra la lista de intereses para el proyecto actual:
 
-| Atributos vs Interesados| ST-01 | ST-02 | ST-03 | ST-04 | ST-05 | ST-06 |
-|--|--|--|--|--|--|--|
-| AT001 | X |  | X | X | X |  |
-| AT002 | X | X |  |  | X |  |
-| AT003 | X | X |  |  | X |  |
-| AT004 | X | X |  |  | X |  |
-| AT005 | X |  | X |  | X |  |
-| AT006 | X |  | X | X | X |  |
-| AT007 | X | X |  |  | X |  |
-| AT008 | X | X |  |  | X |  |
-| AT009 | X | X |  |  | X |  |
-| AT010 | X |  | X | X | X |  |
-| AT011 | X | X |  |  | X |  |
-| AT012 | X |  |  | X | X |  |
-| AT013 | X |  |  | X | X |  |
-| AT014 | X | X |  |  | X |  |
-| AT015 | X |  |  |  | X |  |
-| AT016 | X |  |  | X | X | X |
-| AT017 | X |  |  |  | X | X |
-| AT018 | X |  |  |  | X | X |
-| AT019 | X |  |  |  | X | X |
-| AT020 | X |  |  |  | X | X |
+| Atributos vs Interesados| ST-01 | ST-02 | ST-03 | ST-04 | ST-05 | ST-06 | ST-07 |
+|--|--|--|--|--|--|--|--|
+| [AT001](#AT001) | X |  | X | X | X |  |  |
+| [AT002](#AT002) | X | X |  |  | X |  |  |
+| [AT003](#AT003) | X | X |  |  | X |  |  |
+| [AT004](#AT004) | X | X |  |  | X |  |  |
+| [AT005](#AT005) | X |  | X |  | X |  |  |
+| [AT006](#AT006) | X |  | X | X | X |  |  |
+| [AT007](#AT007) | X | X |  |  | X |  |  |
+| [AT008](#AT008) | X | X |  |  | X |  |  |
+| [AT009](#AT009) | X | X |  |  | X |  |  |
+| [AT010](#AT010) | X |  | X | X | X |  |  |
+| [AT011](#AT011) | X | X |  |  | X |  |  |
+| [AT012](#AT012) | X |  |  | X | X |  |  |
+| [AT013](#AT013) | X |  |  | X | X |  |  |
+| [AT014](#AT014) | X | X |  |  | X |  |  |
+| [AT015](#AT015) | X |  | X | X | X |  |  |
+| [AT016](#AT016) | X |  |  | X | X | X | X |
+| [AT017](#AT017) | X |  | X |  | X |  |  |
+| [AT018](#AT018) | X |  | X |  | X |  |  |
+| [AT019](#AT019) | X |  | X |  | X |  |  |
+| [AT020](#AT020) | X |  | X |  |  |  |  |  
+| [AT021](#AT021) | X |  |   |  |  |  | X |  
+| [AT022](#AT022) | X |  |   |  |  | X |  |  
+| [AT023](#AT023) | X |  |   |  |  | X | X |  
+| [AT024](#AT024) | X |  |   |  |  |  | X |  
+| [AT025](#AT025) | X |  |   |  |  |  | X |  
+| [AT026](#AT026) | X |  |   |  |   |  | X |  
 
 <a name="Restricciones"></a>
 ## Restricciones
