@@ -16,7 +16,7 @@
     4.	[Servicio de gestión ciudadana](#Servicios)
     5.	[Profesores de la asignatura](#Profesores)
     6.	[Operarios](#Operarios)
-    7.	[Personal de gestión de incidencias](#Gestion)
+    7.	[Gestores del sistema](#Gestores)
 5.  [Atributos de calidad](#Calidad)
 	1.  [Lista de atributos de calidad](#ListaCalidad)
 	2.  [Atributos de calidad e Interesados](#CalidadInteresados)
