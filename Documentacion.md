@@ -621,20 +621,18 @@ Además, puede hacer las siguientes opciones:
 ##### Agents
 
 Permite a los usuarios poder acceder al sistema para comprobar que han sido dados de alta, usando la información recibida en el email. Los usuarios podrían no acceder directamente mediante un navegador Web, sino a través de un sistema externo que invoca el módulo como un servicio Web.
+#### InciManager
+
+Permite a los agentes notificar incidencias, mediante el uso de un servicio web. Enviará las incidencias en un fichero JSON, con la información adecuada. Una vez validadas estas serán procesadas por el sistema. 
+
+#### InciDashboard
+
+Permitirá a los administradores de la aplicación monitorizar las incidencias del sistema, así como configurar la aplicación, con diferentes parámetros, como la frecuencia con la que los agentes que pueden enviar incidencias. 
 
 <a name="DataBase"></a>
 ##### DataBase
 
 Este módulo encapsulará las operaciones de acceso a la base de datos así como la tecnología a utilizar.
-
-##### InciDashBoard
-El cuadro de mandos está pensado para que sea utilizado por el personal de gestión de incidencias, que podrá visualizar y gestionar las incidencias que ocurren en el sistema.
-
-Este módulo recibirá las incidencias suministradas por el módulo 3 (InciManager) a través de Apache Kafka
-
-Además, puede añadir las siguientes funcionalidades opcionales:
-*	El sistema ofrecerá un módulo de administración que permitirá al personal administrativo configurar el comportamiento del sistema de forma interactiva. Por ejemplo, podrá utilizarse para establecer qué tipos de incidencias se asignan a qué grupos de operarios, así como configurar los permisos que los diferentes operarios tienen para asignar o gestionar incidencias.
-*  El sistema podrá ofrecer diferentes visualizaciones gráficas o estadísticas de las incidencias.
 
 <a name="VistasLoader"></a>
 ## Loader
@@ -654,7 +652,7 @@ La vista de Citizen Reader muestra el primer nivel de descripción de los compon
 #### Elementos
 | Elemento | Propiedades |
 |--|--|
-| Parser | Lee los datos de entrada en Excel y los transforma en un contenedor de objetos que puede ser recorrido para su inserción en la base de datos. También crea el usuario/password del ciudadano y el email usado para la comunicación. Durante el diseño y la implementación hay que partir este componente en los subcomponentes necesarios para separar todos estos servicios y hacerlo de manera que se cumplan los atributos de calidad AT002, AT003, AT004 y AT007.|
+| Parser | Lee los datos de entrada en Excel y los transforma en un contenedor de objetos que puede ser recorrido para su inserción en la base de datos. También crea el usuario/password del ciudadano y el email usado para la comunicación. Durante el diseño y la implementación hay que partir este componente en los subcomponentes necesarios para separar todos estos servicios y hacerlo de manera que se cumplan los atributos de calidad [AT002](#AT002), [AT003](#AT003), [AT004](#AT004) y [AT007](#AT007).|
 | DBUpdate | Encapsula todas las operaciones de base de datos usando interfaces para permitir el acceso a la base de datos.  |
 | ReportWritter | Recibe cadenas de información con los datos del usuario que fue imposible de dar de alta y las razones de dicho fallo y escribe un registro en un fichero de texto secuencial, indicando toda la información necesaria para poder revisar visualmente los fallos. |
 
@@ -723,18 +721,18 @@ Ver el contexto [aquí](#Contexto)
 
 | Escenario | Atributos de calidad | Justificación |
 |--|--|--|
-| 2 | AT002 | El acceso al parser mediante un patrón Adapter garantiza un cambio rápido de parser sin tocar el código ya realizado en otras partes de la aplicación. |
-| 3 | AT003 | Prever una interfaz y un objeto que pueda estar vacío para el informe de errores (WriteReport) facilita la modificabilidad en caso de añadir nuevos tipos de registros posteriormente. |
-| 5 | AT005 | La utilización de una base de datos relacional ofrecerá un acceso eficiente a la información de los usuarios |
-| 6 | AT006 | Utilizar una base de datos con características de seguridad habilitadas podrá garantizar que los datos están aislados de accesos indebidos. El envío de la contraseña d manera individualizada evita que la información pueda ser leída por otros ciudadanos. |
-| 8 | AT008 | La utilización de una base de datos relacional con acceso mediante SQL puede permitir a los alumnos verificar que los datos han sido cargados adecuadamente |
-| 10 | AT010 | La utilización de una aplicación batch que pueda ser ejecutada manualmente o configurada para su ejecución automatizada es una práctica común entre los administradores de sistemas  |
-| 14 | AT014 | Una aplicación batch independiente puede ser ejecutada directamente sin ninguna necesidad especial para su despliegue |
+| [2](#E2) | [AT002](#AT002) | El acceso al parser mediante un patrón Adapter garantiza un cambio rápido de parser sin tocar el código ya realizado en otras partes de la aplicación. |
+| [3](#E3) | [AT003](#AT003) | Prever una interfaz y un objeto que pueda estar vacío para el informe de errores (WriteReport) facilita la modificabilidad en caso de añadir nuevos tipos de registros posteriormente. |
+| [5](#E5) | [AT005](#AT005) | La utilización de una base de datos relacional ofrecerá un acceso eficiente a la información de los usuarios |
+| [6](#E6) | [AT006](#AT006) | Utilizar una base de datos con características de seguridad habilitadas podrá garantizar que los datos están aislados de accesos indebidos. El envío de la contraseña d manera individualizada evita que la información pueda ser leída por otros ciudadanos. |
+| [8](#E8) | [AT008](#AT008) | La utilización de una base de datos relacional con acceso mediante SQL puede permitir a los alumnos verificar que los datos han sido cargados adecuadamente |
+| [10](#E10) | [AT010](#AT010) | La utilización de una aplicación batch que pueda ser ejecutada manualmente o configurada para su ejecución automatizada es una práctica común entre los administradores de sistemas  |
+| [14](#E14) | [AT014](#AT014) | Una aplicación batch independiente puede ser ejecutada directamente sin ninguna necesidad especial para su despliegue |
 
-<a name="VistasAgents"></a>
+<a name="VistaAgents"></a>
 ## Agents
 
-<a name="AgentsPresentacion"></a>
+<a name="PresentacionAgents"></a>
 ### Presentación principal
 
 
@@ -742,7 +740,7 @@ Ver el contexto [aquí](#Contexto)
 
 >Figura 5. Vista Agents
 
-<a name="AgentsCatalogo"></a>
+<a name="CatalogoAgents"></a>
 ### Catálogo de elementos
 
 | Elemento | Propiedades |
@@ -826,14 +824,14 @@ Las decisiones que han llevado a este diseño son:
 
 | Escenario | Atributos de calidad | Justificación |
 |--|--|--|
-| 1 | AT001 | La utilización de un servicio web REST aprovecha de la tecnología HTTP y facilita el despliegue del sistema en infraestructuras de alta disponibilidad como pueden ser servidores Web, tanto locales como en la nube. |
-| 4 | AT004 | La encapsulación de las características del modelo que afectan a la base durante el desarrollo y la utilización de un framework basado en MVC facilitará el desarrollo de nuevas funcionalidades como las vistas basadas en HTML o el cambio de clave o nuevos servicios de los usuarios.  |
-| 6 | AT006 | La utilización del framework Spring Boot facilitará el desarrollo posterior de características comunes de la web como la negociación de contenido, dado que el framework ya contiene herramientas para su implementación.  |
-| 8 | AT008 | La restricción de acceso mediante usuario/contraseña/tipo se considera suficientemente segura para este proceso. Las claves deberían almacenarse encriptadas. |
-| 9 | AT009 | El desarrollo de un servicio web REST basado en formatos JSON facilitará la creación de pruebas. El framework Spring Boot contiene varias herramientas para pruebas unitarias y de integración.  |
-| 12 | AT012 | El uso de un servicio web REST permitirá el acceso automático al sistema a través de software cliente.  |
-| 13 | AT013 | El API del servicio web es simple y contiene la funcionalidad mínima necesaria. La utilización del framework Spring Boot# Documentación de GestUsers: Sistema de Gestión de Usuarios.
-| 14 | AT014 | La utilización del framework Spring Boot facilita el despliegue. Hay varios ejemplos que muestran cómo desplegar aplicaciones basadas en Spring Boot en servidores de producción.  |
+| [1](#E1) | [AT001](#AT001) | La utilización de un servicio web REST aprovecha de la tecnología HTTP y facilita el despliegue del sistema en infraestructuras de alta disponibilidad como pueden ser servidores Web, tanto locales como en la nube. |
+| [4](#E4) | [AT004](#AT004) | La encapsulación de las características del modelo que afectan a la base durante el desarrollo y la utilización de un framework basado en MVC facilitará el desarrollo de nuevas funcionalidades como las vistas basadas en HTML o el cambio de clave o nuevos servicios de los usuarios.  |
+| [6](#E6) | [AT006](#AT006) | La utilización del framework Spring Boot facilitará el desarrollo posterior de características comunes de la web como la negociación de contenido, dado que el framework ya contiene herramientas para su implementación.  |
+| [8](#E8) | [AT008](#AT008) | La restricción de acceso mediante usuario/contraseña/tipo se considera suficientemente segura para este proceso. Las claves deberían almacenarse encriptadas. |
+| [9](#E9) | [AT009](#AT009) | El desarrollo de un servicio web REST basado en formatos JSON facilitará la creación de pruebas. El framework Spring Boot contiene varias herramientas para pruebas unitarias y de integración.  |
+| [12](#E12) | [AT012](#AT012) | El uso de un servicio web REST permitirá el acceso automático al sistema a través de software cliente.  |
+| [13](#E13) | [AT013](#AT013) | El API del servicio web es simple y contiene la funcionalidad mínima necesaria. La utilización del framework Spring Boot# Documentación de GestUsers: Sistema de Gestión de Usuarios.
+| [14](#E14) | [AT014](#AT014) | La utilización del framework Spring Boot facilita el despliegue. Hay varios ejemplos que muestran cómo desplegar aplicaciones basadas en Spring Boot en servidores de producción.  |
 
 <a name="VistasInciDashboard"></a>
 ## InciDashboard
