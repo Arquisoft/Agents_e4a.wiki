@@ -603,8 +603,6 @@ Opcionalmente se puede implementar la interface ChangeInfo que permite al usuari
 |--|--|--|--|
 | NotifyIncidence | Interface | Servicio Web | Permite notificar una incidencia |
 
-CCCCOOOOOOMMMMMMPPPPPPPPLLLLLLLEEEEEETTTTTAAAAAAAARRRRRRRRR
-
 #### Comportamiento
 
 ##### Loader
