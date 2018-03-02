@@ -475,7 +475,7 @@ y tienen permisos para enviar incidencias.
 Los cuatro se integran usando el sistema arquitectónico de datos compartidos. En el diagrama de contexto de la Figura 1, se muestran las principales interfaces de cada sistema. El subsistema DataBase es común a los modulos Loader y Agents, por tanto, hay que acordar la tecnología, el modelo de base de datos y el modo de acceso, por otra parte el modulo InciDashboard se comunicara con el modulo InciManager y esta a su vez se comunicará con Agents.
 
 
-![Contexto de negocio del sistema](./images/ContextoNegocio.jpg
+![Contexto de negocio del sistema](./images/ContextoNegocio.jpg)
 
 > Figura 1. Contexto de negocio del sistema
 
