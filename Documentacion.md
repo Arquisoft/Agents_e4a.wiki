@@ -45,9 +45,9 @@
 		3.  [Diagrama contextual](#InciManagerDiagrama)
 		4.  [Justificación de las decisiones](#JustificacionInciManager)
 	5.  [InciDashboard](#VistasInciDashboard)
-		1.  [Presentación principal](#PresentacionInciManager)
-		2.  [Catálogo de elementos](#CatalogoInciManager)
-		3.  [Diagrama contextual](#DiagramaInciManager)
+		1.  [Presentación principal](#InciDashboardPresentacion)
+		2.  [Catálogo de elementos](#InciDashboardCatalogo)
+		3.  [Diagrama contextual](#InciDashboardDiagrama)
 		4.  [Justificación de las decisiones](#InciDashboardJustification)
 10.  [Bibliografía](#Bibliografia)
 
@@ -843,7 +843,7 @@ Las decisiones que han llevado a este diseño son:
 
 >Figura 6. Vista InciManager
 
-<a name="CatalogoInciManager"></a>
+<a name="InciManagerCatalogo"></a>
 ### Catálogo de elementos
 | Elemento | Propiedades |
 |--|--|
@@ -918,6 +918,7 @@ Tendrá la funcionalidad necesaria para validar la existencia de los usuarios.
 Adaptará la información de la incidencia recibida para enviarla al sistema utilizando Apache Kafka.
 
 ### Diagrama contextual
+<a name="InciManagerDiagrama"></a>
 
 Consultar el contexto [aquí](#Contexto)
 
@@ -992,6 +993,8 @@ Adaptará la información de la incidencia enviada por el sistema utilizando Apa
 
 <a name="InciDashboardDiagrama"></a>
 ### Diagrama contextual
+
+Consultar el contexto [aquí](#Contexto)
 
 <a name="InciDashboardJustification"></a>
 ### Justificación de decisiones
