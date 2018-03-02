@@ -17,7 +17,6 @@
     5.	[Profesores de la asignatura](#Profesores)
     6.	[Operarios](#Operarios)
     7.	[Personal de gestión de incidencias](#Gestion)
-    8.	[Responsables políticos del portal](#Politicos)
 5.  [Atributos de calidad](#Calidad)
 	1.  [Lista de atributos de calidad](#ListaCalidad)
 	2.  [Atributos de calidad e Interesados](#CalidadInteresados)
