@@ -740,7 +740,7 @@ Ver el contexto [aquí](#Contexto)
 | Elemento | Propiedades |
 |--|--|
 | Agents | Se accede a través de dos servicios web: GetAgent, que permite al agente acceder a sus datos en el sistema y ChangeInfo que permite al usuario cambiar su clave de acceso u (Opcional)otros datos. |
-| DBManagement | Se accede a través de dos interfaces: GetAgent, que devuelve los datos de un ciudadano en la base de datos y (opcional) UpdateInfo, para actualizar un cambio de clave en la base de datos. |
+| DBManagement | Se accede a través de dos interfaces: GetAgentInfo, que devuelve los datos de un ciudadano en la base de datos y (opcional) UpdateInfo, para actualizar un cambio de clave en la base de datos. |
 
 <a name="RelacionesAgents"></a>
 #### Relaciones
