@@ -754,9 +754,10 @@ Además se podrán crear tantas interfaces como elementos a modificar o usar la 
 ##### Agents
 | Interface | Tipo | Tecnología | Propiedades |
 |--|--|--|--|
-| GetAgentInfo  | Interface | Servicio Web | Permite el acceso a los datos de un agente mediante la combinación usuario/contraseña/tipo. |
+| GetAgentInfoHTMLController | Interface | Servicio Web | Permite el acceso a los datos de un agente mediante la combinación usuario/contraseña/tipo. |
 | GetPIP | GetPIP Port |  | Hace la validación del usuario antes de pedir los datos. |
-| ChangeInfo | Interface | Servicio Web | Permite el cambio de clave u otra información a un agente mediante una combinación de datos: email/contraseña/nuevaContraseña, email/contraseña/nuevoEmail ... |
+| ChangeInfoHTMLController | Interface | Servicio Web | Permite el cambio de clave u otra información a un agente mediante una combinación de datos: email/contraseña/nuevaContraseña, email/contraseña/nuevoEmail ... |
+| ChangeInfoHTMLController | Interface | Servicio Web | Permite el cambio en los datos mediante una petición REST y mediante la combinación de email/contraseña/nuevaContraseña, email/contraseña/nuevoEmail ...  |
 | ChangeIP | Port |  | Hace la validación del usuario antes de solicitar el cambio de clave. |
 | UpdateInfo | Interface (Requerida) | Invocación a Métodos | Solicita el cambio de clave u otros campos para el usuario. |
 | UInfoR | Port |  |  |
