@@ -585,7 +585,9 @@ Opcionalmente se puede implementar la interface ChangeInfo que permite al usuari
 ##### Agents
 | Interfaz | Tipo | Tecnología | Propiedades |
 |--|--|--|--|
-| GetAgentInfo | Interface | Servicio Web | Este servicio se invocará a través de una petición HTTP |
+| GetAgentInfoHTMLController | Interface | Servicio Web | Este servicio se invocará a través de una petición HTTP |
+| ChangeInfoHTMLController | Interface | Servicio Web | Este servicio se invocará a través de una petición HTTP |
+| HomeController | Interface | Servicio Web | Este servicio se invocará a través de una petición HTTP |
 
 ##### DataBase
 | Interfaz | Tipo | Tecnología | Propiedades |
