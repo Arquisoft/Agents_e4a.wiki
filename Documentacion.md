@@ -131,7 +131,8 @@ El formato de las invocaciones al sistema es el siguiente (obsérvese que se han
 
        { "login": Usuario,
          "password": password,
-         "kind": tipo de agente,}
+         "kind": tipo de agente,
+       }
 
 En caso de que la combinación login/password/kind aparezca en la base de datos, se devolverá la siguiente
 información:
@@ -141,7 +142,8 @@ información:
          "email": Email,
          "id": identificador,
          "kind": tipo de usuario,
-         "kindCode": código numérico del tipo de usuario,}
+         "kindCode": código numérico del tipo de usuario,
+        }
 
 El campo "kindCode" se obtiene a partir de un fichero maestro en formato CSV que se ha descrito en la sección anterior.
 
@@ -795,10 +797,6 @@ En caso de que la combinación (email, password) aparezca en la base de datos, l
      "id": identificador,
      "kind": tipo de usuario,
      "kindCode": código numérico del tipo de usuario,
-
-
-
-
     }
 
 En caso de que la combinación (usuario, contraseña y tipo) no aparezca, la respuesta será “404 Not found”.
